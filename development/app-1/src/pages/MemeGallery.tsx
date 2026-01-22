@@ -5,9 +5,11 @@ import { useEffect, useState } from 'react'
 import { generateMockMeme } from '@/lib/utils'
 import { usePageConfig, useImageConfig } from '@/hooks/useImageConfig'
 import { getMemeImageByTitle } from '@/hooks/useImageConfig'
+import { useConfig } from '@/hooks/useConfig'
 import { Image, Search, Filter, Grid, List } from 'lucide-react'
 
 export default function MemeGallery() {
+  console.log('MemeGallery page rendering')
   const [memes, setMemes] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
@@ -15,6 +17,7 @@ export default function MemeGallery() {
   const [filter, setFilter] = useState('all')
   const { gallery } = usePageConfig()
   const { heroImages } = useImageConfig()
+  const config = useConfig()
 
   useEffect(() => {
     // Generate mock memes

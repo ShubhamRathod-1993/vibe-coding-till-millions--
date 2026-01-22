@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Build output
+frontend/.next/
+frontend/out/
+backend/dist/
+
+# Logs
+tmp/
+*.log
+
+# IDE
+tmp/
+*.log
+*.swp
+*.swo
+.DS_Store
+.idea/
+.vscode/
+
+# Database
+*.db
+*.sqlite
+
+# OS
+tmp/
+*.log
+*.swp
+*.swo
+.DS_Store
+
+# Prisma
+backend/prisma/migrations/

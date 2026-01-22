@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { generateMockNFT } from '@/lib/utils'
 import { usePageConfig, useImageConfig } from '@/hooks/useImageConfig'
 import { getNFTImageByCollection } from '@/hooks/useImageConfig'
+import { useConfig } from '@/hooks/useConfig'
 import { Gem, Image, Star, Users, Calendar, Award, DollarSign, Trophy } from 'lucide-react'
 
 export default function NFTRewards() {
@@ -13,12 +14,20 @@ export default function NFTRewards() {
   const [activeTab, setActiveTab] = useState<'all' | 'collections' | 'rewards'>('all')
   const { nfts: nftsContent } = usePageConfig()
   const { heroImages } = useImageConfig()
+  const config = useConfig()
 
   useEffect(() => {
     // Generate mock NFTs
-    const generatedNFTs = Array.from({ length: 12 }, generateMockNFT)
-    setNfts(generatedNFTs)
-    setLoading(false)
+    try {
+      console.log('Generating mock NFTs...')
+      const generatedNFTs = Array.from({ length: 12 }, generateMockNFT)
+      console.log('Generated NFTs:', generatedNFTs)
+      setNfts(generatedNFTs)
+      setLoading(false)
+    } catch (error) {
+      console.error('Error generating NFTs:', error)
+      setLoading(false)
+    }
   }, [])
 
   const filteredNFTs = nfts.filter(nft => {
@@ -89,6 +98,11 @@ export default function NFTRewards() {
         </Button>
       </div>
 
+      {/* Debug: Check if page is rendering */}
+      <div className="fixed bottom-4 left-4 bg-blue-500 text-white p-2 rounded">
+        NFT Page Rendering: {loading ? 'Loading' : 'Ready'}
+      </div>
+      
       {/* NFT Gallery */}
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -124,6 +138,10 @@ export default function NFTRewards() {
                     src={getNFTImageByCollection(nft.collection)}
                     alt={nft.name}
                     className="w-full h-full object-cover"
+                    onError={(e) => {
+                      console.error('Image failed to load:', nft.collection)
+                      e.currentTarget.src = '/images/nfts/nft-digital-art.svg' // Fallback image
+                    }}
                   />
                 </div>
                 <div className="space-y-2 text-sm">

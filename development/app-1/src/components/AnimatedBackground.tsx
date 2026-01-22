@@ -1,23 +1,16 @@
 import { useCallback } from 'react'
 import Particles from '@tsparticles/react'
-import { loadSlim } from '@tsparticles/slim'
-import type { Engine } from '@tsparticles/engine'
 
 export default function AnimatedBackground() {
-  const particlesInit = useCallback(async (engine: Engine) => {
-    await loadSlim(engine)
-  }, [])
-
   return (
     <div className="fixed inset-0 -z-10">
       <Particles
         id="tsparticles"
-        init={particlesInit}
         options={
           {
             fullScreen: { enable: false, zIndex: -1 },
             particles: {
-              number: { value: 80, density: { enable: true, area: 800 } },
+              number: { value: 80 },
               color: { value: ['#FF5733', '#33B5FF', '#9933FF'] },
               shape: { type: 'circle' },
               opacity: { value: 0.5 },

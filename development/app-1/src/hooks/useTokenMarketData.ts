@@ -19,10 +19,11 @@ interface TokenMarketData {
   holders: string
   liquidity: string
   priceChange24h: string
-  priceChange24hColor: 'green' | 'red' | 'gray'
+  priceChange24hColor: 'green' | 'red' | 'gray' | string
   fdv: string
   loading: boolean
   error: Error | null
+  refreshMarketData?: () => void
 }
 
 /**
@@ -126,7 +127,7 @@ export function useEthMarketData() {
  */
 export function useMultipleTokenMarketData(tokenSymbols: string[]) {
   const [tokensData, setTokensData] = useState<(
-    TokenMarketData & { symbol: string }
+    TokenMarketData & { symbol: string; loading?: boolean; error?: Error | null }
   )[]>(tokenSymbols.map(symbol => ({
     symbol,
     price: '$0.00',
@@ -155,7 +156,7 @@ export function useMultipleTokenMarketData(tokenSymbols: string[]) {
         tokenSymbols.map(async (symbol) => {
           try {
             const data = await getTokenMarketSummary(symbol)
-            return { symbol, ...data, loading: false, error: null }
+            return { symbol, ...data, loading: false, error: null as Error | null }
           } catch (error) {
             console.error(`❌ Error fetching data for ${symbol}:`, error)
             return {
@@ -171,7 +172,7 @@ export function useMultipleTokenMarketData(tokenSymbols: string[]) {
               priceChange24hColor: 'gray',
               fdv: '$0',
               loading: false,
-              error: error instanceof Error ? error : new Error('Unknown error')
+              error: error instanceof Error ? error : new Error('Unknown error') as Error
             }
           }
         })
@@ -194,7 +195,7 @@ export function useMultipleTokenMarketData(tokenSymbols: string[]) {
         priceChange24hColor: 'gray',
         fdv: '$0',
         loading: false,
-        error: errorObj
+        error: errorObj as Error | null
       })))
     }
   }

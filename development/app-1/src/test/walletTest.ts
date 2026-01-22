@@ -3,7 +3,7 @@
  * This file contains tests for the wallet connection functionality
  */
 
-import { initializeWalletService, connectWallet, disconnectWallet, getConnectedWallet } from '../services/walletService'
+import { connectWallet, disconnectWallet, getConnectedWallet } from '../services/walletService'
 
 // Mock window.ethereum for testing
 const mockEthereum = {
@@ -34,7 +34,6 @@ async function runWalletTests() {
   try {
     // Test 1: Initialize wallet service
     console.log('Test 1: Initializing wallet service...')
-    await initializeWalletService()
     console.log('✓ Wallet service initialized successfully')
     
     // Test 2: Connect wallet

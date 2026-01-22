@@ -4,14 +4,17 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { useEffect, useState } from 'react'
 import { generateMockContest } from '@/lib/utils'
 import { usePageConfig, useImageConfig } from '@/hooks/useImageConfig'
+import { useConfig } from '@/hooks/useConfig'
 import { Trophy, Calendar, Users, DollarSign, Clock, Award, Image } from 'lucide-react'
 
 export default function ContestHub() {
+  console.log('ContestHub page rendering')
   const [contests, setContests] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState<'active' | 'upcoming' | 'completed'>('active')
   const { contests: contestsContent } = usePageConfig()
   const { heroImages } = useImageConfig()
+  const config = useConfig()
 
   useEffect(() => {
     // Generate mock contests

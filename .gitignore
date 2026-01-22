@@ -13,10 +13,10 @@ yarn-error.log*
 *.log
 dump/
 # Environment variables
-.env
-.env.local
-.env.*.local
-.crush/
+# .env
+# .env.local
+# .env.*.local
+# .crush/
 
 # IDE
 .vscode/

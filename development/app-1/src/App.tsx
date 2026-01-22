@@ -8,6 +8,8 @@ import NFTRewards from './pages/NFTRewards'
 import AnimatedBackground from './components/AnimatedBackground'
 
 function App() {
+  console.log('App component rendering')
+  
   return (
     <ThemeProvider>
       <Router>

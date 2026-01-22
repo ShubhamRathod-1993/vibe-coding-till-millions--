@@ -8,6 +8,10 @@ declare global {
       on?: (event: string, handler: (...args: any[]) => void) => void
       removeListener?: (event: string, handler: (...args: any[]) => void) => void
       disconnect?: () => Promise<void>
+      isMetaMask?: boolean
+      isCoinbaseWallet?: boolean
+      isTrust?: boolean
+      isBitget?: boolean
     }
   }
 }

@@ -8,6 +8,7 @@ import { usePageConfig, useImageConfig } from '@/hooks/useImageConfig'
 import { Rocket, Gem, Users, BarChart, Shield, Zap } from 'lucide-react'
 
 export default function TokenOverview() {
+  console.log('TokenOverview page rendering')
   const config = useConfig()
   const { coinName, coinFullName, coinDescription } = useCoinConfig()
   const { token } = usePageConfig()
