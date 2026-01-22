@@ -1,0 +1,19 @@
+# version: "3.9"
+
+services:
+  node-app:
+    build: .
+    container_name: node_with_git
+    volumes:
+      # Sync local folder -> container
+      - ../development:/app
+    working_dir: /app
+    tty: true
+
+    # Load env vars from .env file
+    env_file:
+      - .env
+
+    # (Optional) Explicitly map it too
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}

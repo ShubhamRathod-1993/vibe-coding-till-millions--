@@ -1,0 +1,43 @@
+# Git
+.git
+.gitignore
+
+# Documentation & dev tools
+dump/
+README.md
+*.md
+development/app-1/
+development/app-2/
+
+# Docker files
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+
+# Cache
+*/node_modules/*/
+node_modules/.cache/
+.turbo/
+.cache/
+
+dump/
+# Test coverage
+coverage/
+.crush/
+

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="futureGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#33B5FF" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <pattern id="futurePattern" width="15" height="15" patternUnits="userSpaceOnUse">
+      <path d="M 0 15 L 7.5 0 L 15 15 Z" fill="rgba(255,255,255,0.05)" />
+    </pattern>
+  </defs>
+  <rect width="400" height="400" fill="url(#futureGradient)" />
+  <rect width="400" height="400" fill="url(#futurePattern)" />
+  <text x="200" y="180" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="white" text-anchor="middle">
+    FUTURE MEME
+  </text>
+  <text x="200" y="220" font-family="Arial, sans-serif" font-size="16" fill="rgba(255,255,255,0.8)" text-anchor="middle">
+    Next-Gen Meme Tech
+  </text>
+  <circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.2)" />
+  <text x="50" y="55" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">
+    🚀
+  </text>
+</svg>

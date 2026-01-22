@@ -1,0 +1,24 @@
+Geenrate Secret JWT TOkens
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'));"
+
+Rebuild Node module
+cd /app/app-1/HabbitTracker/frontend && rm -rf node_modules package-lock.json && npm install
+
+############################
+supporting prompt
+
+1. Refer system-prompt-streamlined.txt for developing an HabbitTracker app and make sure it does not missing any component
+or code in any files, giving full permission to add and edit file in this container.
+
+2. Refer system-prompt-streamlined.txt for developing an AI Interview Prepper app and make sure it does not missing any component
+or code in any files, giving full permission to add and edit file in this container.
+
+3. Refer system-prompt-streamlined.txt for developing an Intergenerational Storytelling app and make sure it does not missing any component
+or code in any files, giving full permission to add and edit file in this container
+
+4. Refer system-prompt-streamlined.txt for developing an SkillSwap-Local Barter app and make sure it does not missing any component
+or code in any files, giving full permission to add and edit file in this container
+
+5. Refer system-prompt-streamlined.txt for developing an Memory Vaults app and make sure it does not missing any component
+or code in any files, giving full permission to add and edit file in this container
+

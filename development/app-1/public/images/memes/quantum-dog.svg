@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="quantumGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9933FF" />
+      <stop offset="50%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#33B5FF" />
+    </linearGradient>
+    <pattern id="quantumPattern" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 0 25 L 12.5 0 L 25 25 Z" fill="rgba(255,255,255,0.05)" />
+    </pattern>
+  </defs>
+  <rect width="400" height="400" fill="url(#quantumGradient)" />
+  <rect width="400" height="400" fill="url(#quantumPattern)" />
+  <text x="200" y="180" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="white" text-anchor="middle">
+    QUANTUM DOG
+  </text>
+  <text x="200" y="220" font-family="Arial, sans-serif" font-size="16" fill="rgba(255,255,255,0.8)" text-anchor="middle">
+    Particle Physics Meme
+  </text>
+  <circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.2)" />
+  <text x="50" y="55" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">
+    🐕
+  </text>
+</svg>

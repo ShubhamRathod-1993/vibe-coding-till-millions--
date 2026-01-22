@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+tmp/
+*.log
+
+# OS
+ds_store
+.DS_Store
+
+# Vite
+vite.config.ts
+
+# Coverage
+coverage/
+
+# Misc
+*.swp
+*.swo

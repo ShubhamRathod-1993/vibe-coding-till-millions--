@@ -1,0 +1,2549 @@
+# Full-Stack Web Application Blueprint Template
+
+## [PROJECT NAME] - [Tagline]
+
+### Description
+[Provide a concise description of the application, its core purpose, target audience, and unique value proposition. 2-3 sentences maximum.]
+
+---
+
+## Color Palette
+- `#XXXXXX` - [Primary Color Name/Purpose]
+- `#XXXXXX` - [Secondary Color Name/Purpose]
+- `#XXXXXX` - [Accent Color Name/Purpose]
+- `#XXXXXX` - [Additional colors as needed]
+
+---
+
+## Tech Stack
+
+### Frontend
+- **Framework**: [React/Next.js/Vue/Angular/Svelte]
+- **Styling**: [tailwindcss/styled-components/CSS-in-JS]
+- **UI Components**: [shadcn/ui/Material-UI/Chakra UI/Custom]
+- **State Management**: [zustand/Redux/Context API/Recoil]
+- **Animation**: [framer-motion/GSAP/react-spring]
+- **Icons**: [lucide-react/react-icons/heroicons]
+- **Forms**: [react-hook-form/formik]
+- **Validation**: [zod/yup/joi]
+- **HTTP Client**: [axios/fetch/tanstack-query]
+
+### Backend
+- **Runtime**: [Node.js/Deno/Bun]
+- **Framework**: [Express/Fastify/NestJS/Hono/tRPC]
+- **Language**: [TypeScript/JavaScript]
+- **API Style**: [REST/GraphQL/tRPC]
+- **Authentication**: [JWT/Session/OAuth2/Passport/NextAuth]
+- **Middleware**: [cors/helmet/morgan/compression]
+- **File Upload**: [multer/busboy/formidable]
+
+### Database
+- **Primary Database**: [PostgreSQL/MySQL/MongoDB/SQLite]
+- **ORM/Query Builder**: [Prisma/TypeORM/Drizzle/Mongoose/Sequelize]
+- **Caching**: [Redis/Memcached] (optional)
+- **Search**: [Elasticsearch/Algolia/Meilisearch] (optional)
+- **File Storage**: [AWS S3/Cloudflare R2/Local/Google Cloud Storage]
+
+### Infrastructure & DevOps
+- **Hosting**: [Vercel/Netlify/Railway/AWS/DigitalOcean/Cloudflare]
+- **Containerization**: [Docker/Docker Compose]
+- **CI/CD**: [GitHub Actions/GitLab CI/CircleCI]
+- **Monitoring**: [Sentry/LogRocket/Datadog/New Relic]
+- **Analytics**: [Google Analytics/Plausible/PostHog]
+- **CDN**: [Cloudflare/AWS CloudFront/Vercel Edge]
+- **APM**: [Datadog/New Relic/AppDynamics]
+
+### Additional Services
+- **Email**: [Resend/SendGrid/Nodemailer/AWS SES]
+- **Payment**: [Stripe/PayPal/Square] (if applicable)
+- **Real-time**: [Socket.io/Pusher/WebSockets] (if applicable)
+- **AI/ML**: [OpenAI/Anthropic/Hugging Face] (if applicable)
+- **Internationalization**: [i18next/react-intl/next-intl]
+- **Image Optimization**: [Sharp/Cloudinary/imgix]
+
+---
+
+## Database Schema
+
+### User Model
+```prisma
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  username      String?   @unique
+  password      String    // hashed
+  name          String?
+  avatar        String?
+  role          Role      @default(USER)
+  emailVerified Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  sessions      Session[]
+  [otherRelations] [Model][]
+}
+
+enum Role {
+  USER
+  ADMIN
+  MODERATOR
+}
+```
+
+### Session Model (for authentication)
+```prisma
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+```
+
+### [Additional Models]
+```prisma
+model [ModelName] {
+  id        String   @id @default(cuid())
+  // Define fields based on application requirements
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+```
+
+---
+
+## API Endpoints
+
+### Authentication Endpoints
+- `POST /api/auth/register` - User registration
+- `POST /api/auth/login` - User login
+- `POST /api/auth/logout` - User logout
+- `POST /api/auth/refresh` - Refresh access token
+- `POST /api/auth/forgot-password` - Request password reset
+- `POST /api/auth/reset-password` - Reset password
+- `GET /api/auth/verify-email/:token` - Verify email address
+- `GET /api/auth/me` - Get current user
+
+### User Endpoints
+- `GET /api/users` - Get all users (admin)
+- `GET /api/users/:id` - Get user by ID
+- `PUT /api/users/:id` - Update user
+- `DELETE /api/users/:id` - Delete user
+- `GET /api/users/:id/profile` - Get user profile
+
+### [Resource] Endpoints
+- `GET /api/[resource]` - Get all [resources] (with pagination, filtering, sorting)
+- `GET /api/[resource]/:id` - Get [resource] by ID
+- `POST /api/[resource]` - Create new [resource]
+- `PUT /api/[resource]/:id` - Update [resource]
+- `DELETE /api/[resource]/:id` - Delete [resource]
+
+### [Additional endpoint groups as needed]
+
+---
+
+## Views/Pages
+
+### Public Pages
+
+#### Landing Page (`/`)
+The main landing page introducing the application, its features, benefits, and providing clear calls-to-action for sign-up or login. Includes hero section, feature highlights, testimonials, and pricing (if applicable).
+
+#### About Page (`/about`)
+Information about the application, team, mission, and vision.
+
+#### Contact Page (`/contact`)
+Contact form and information for user inquiries and support.
+
+#### Auth Pages
+- `/login` - User login page
+- `/register` - User registration page
+- `/forgot-password` - Password recovery request
+- `/reset-password/:token` - Password reset form
+- `/verify-email/:token` - Email verification
+
+#### Legal Pages
+- `/terms` - Terms of Service
+- `/privacy` - Privacy Policy
+- `/cookies` - Cookie Policy
+
+### Protected Pages (Requires Authentication)
+
+#### Dashboard (`/dashboard`)
+Main user dashboard showing overview, statistics, recent activity, and quick actions.
+
+#### Profile Page (`/profile`)
+User profile management, settings, and preferences.
+
+#### [Feature Pages]
+Define specific feature pages based on application requirements:
+- `/[feature]` - Main feature page
+- `/[feature]/[sub-feature]` - Sub-feature pages
+- `/[feature]/[id]` - Detail pages
+- `/[feature]/create` - Creation pages
+- `/[feature]/[id]/edit` - Edit pages
+
+#### Settings Page (`/settings`)
+User settings including:
+- Account settings
+- Notification preferences
+- Privacy settings
+- Security settings (2FA, password change)
+- Billing (if applicable)
+
+### Admin Pages (Requires Admin Role)
+
+#### Admin Dashboard (`/admin`)
+Administrative overview and controls.
+
+#### User Management (`/admin/users`)
+Manage users, roles, and permissions.
+
+#### Content Management (`/admin/content`)
+Manage application content and data.
+
+#### Analytics (`/admin/analytics`)
+View application analytics and metrics.
+
+---
+
+## Authentication & Authorization
+
+### Authentication Strategy
+- **Method**: [JWT/Session-based/OAuth2]
+- **Token Storage**: [httpOnly cookies/localStorage/sessionStorage]
+- **Token Expiration**: [Access token: 15min, Refresh token: 7 days]
+- **Password Hashing**: bcrypt/argon2 (cost factor: 10-12)
+
+### Authorization Levels
+1. **Public** - No authentication required
+2. **Authenticated** - Requires valid user session
+3. **Role-Based** - Requires specific role (USER/ADMIN/MODERATOR)
+4. **Owner-Only** - Can only access/modify own resources
+5. **Admin-Only** - Requires admin role
+
+### Protected Routes Implementation
+```typescript
+// Middleware example
+const requireAuth = (req, res, next) => {
+  if (!req.user) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  next();
+};
+
+const requireRole = (role: Role) => (req, res, next) => {
+  if (!req.user || req.user.role !== role) {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
+  next();
+};
+```
+
+### OAuth Integration (if applicable)
+- Google OAuth
+- GitHub OAuth
+- Twitter/X OAuth
+- [Other providers]
+
+---
+
+## User Flow
+
+### UI Layout
+
+#### Header/Navigation
+- Logo/Brand
+- Primary navigation links
+- User menu (avatar, dropdown with profile/settings/logout)
+- Notifications (if applicable)
+- Theme toggle (dark/light mode)
+- Mobile-responsive hamburger menu
+
+#### Spacing System
+- **Global Padding**: `px-4 sm:px-6 lg:px-8`
+- **Section Gaps**: `space-y-12 md:space-y-16 lg:space-y-24`
+- **Component Internal Spacing**: `p-4 md:p-6 lg:p-8`
+- **Element Gaps**: `gap-4 md:gap-6`
+- **Max Width**: `max-w-7xl mx-auto`
+- **Grid Systems**: `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8`
+
+#### Footer
+- Links (About, Contact, Legal)
+- Social media links
+- Copyright information
+- Newsletter signup (optional)
+
+### UI Design
+
+#### Design System
+
+**Visual Style**: [Modern/Minimal/Playful/Professional/Illustrative/Gradient-based]
+
+**Color Palette**:
+- Primary: [#XXXXXX] - Main brand color for primary actions
+- Secondary: [#XXXXXX] - Secondary actions and accents
+- Accent: [#XXXXXX] - Highlights and special elements
+- Success: [#XXXXXX] - Positive actions/states
+- Warning: [#XXXXXX] - Caution states
+- Error: [#XXXXXX] - Error states
+- Neutrals: gray-50 to gray-950 for text and backgrounds
+
+**Typography**:
+- Headings: [Font family], h1: `text-5xl/6xl font-bold`, h2: `text-3xl/4xl font-semibold`, h3: `text-2xl font-semibold`
+- Body: [Font family], `text-base md:text-lg font-normal`
+- Small text: `text-sm font-normal`
+- Font weights: 400 (normal), 500 (medium), 600 (semibold), 700 (bold)
+
+**Component Styling**:
+- Cards: Elevated with `shadow-sm hover:shadow-md`, rounded corners `rounded-lg/xl`
+- Buttons: Clear hierarchy (primary, secondary, outline, ghost)
+- Inputs: Consistent styling with focus states
+- Forms: Clear labels, validation states, error messages
+- Modals: Overlay with backdrop blur
+- Loading states: Skeleton loaders and spinners
+
+**Responsive Design**:
+- Mobile-first approach
+- Breakpoints: sm (640px), md (768px), lg (1024px), xl (1280px), 2xl (1536px)
+- Touch-friendly tap targets (min 44x44px)
+- Optimized images and assets
+
+**Accessibility**:
+- WCAG 2.1 AA compliance
+- Semantic HTML
+- ARIA labels where needed
+- Keyboard navigation
+- Screen reader support
+- Color contrast ratios
+- Focus indicators
+
+**Micro-interactions & Animations**:
+- Smooth page transitions
+- Button hover/active states
+- Form input focus animations
+- Loading animations
+- Success/error feedback
+- Skeleton loaders during data fetch
+- Optimistic UI updates
+
+### User Journey
+
+#### First-Time Visitor Flow
+1. **Landing**: Arrives at homepage, sees value proposition and key features
+2. **Exploration**: Browses public pages to learn more about the application
+3. **Decision**: Clicks sign-up CTA after being convinced of value
+4. **Registration**: Creates account with email/password or OAuth
+5. **Verification**: Receives email verification (if applicable)
+6. **Onboarding**: Completes profile setup or guided tour
+7. **Activation**: Performs first key action in the application
+
+#### Returning User Flow
+1. **Login**: Returns to application and logs in
+2. **Dashboard**: Sees personalized dashboard with recent activity
+3. **Action**: Performs primary tasks or views content
+4. **Engagement**: Interacts with core features
+5. **Logout**: Logs out or stays logged in for next visit
+
+#### Admin User Flow
+1. **Admin Login**: Logs in with admin credentials
+2. **Admin Dashboard**: Views system overview and metrics
+3. **Management**: Manages users, content, or system settings
+4. **Monitoring**: Reviews analytics and user activity
+5. **Actions**: Performs administrative tasks as needed
+
+---
+
+## Data Flow
+
+### Frontend → Backend
+1. User interacts with UI (form submission, button click, etc.)
+2. Frontend validates input (client-side validation)
+3. Frontend sends HTTP request to API endpoint
+4. Request includes authentication token (if required)
+5. Backend receives and processes request
+
+### Backend Processing
+1. **Authentication Middleware**: Validates JWT/session token
+2. **Authorization Middleware**: Checks user permissions
+3. **Validation**: Validates request body/params using validation library
+4. **Business Logic**: Executes core application logic
+5. **Database Query**: Interacts with database via ORM
+6. **External APIs**: Calls third-party services if needed
+7. **Response Formation**: Formats data for frontend consumption
+
+### Backend → Frontend
+1. Backend sends JSON response with appropriate status code
+2. Frontend receives response
+3. Frontend updates UI state
+4. Frontend displays data or feedback to user
+5. Error handling displays user-friendly messages
+
+### Real-Time Data (if applicable)
+1. Client establishes WebSocket connection
+2. Server pushes updates to connected clients
+3. Client receives and renders real-time updates
+4. Bi-directional communication for live features
+
+### File Upload Flow
+1. User selects file in frontend
+2. Frontend validates file (type, size)
+3. Frontend sends file to backend via multipart form data
+4. Backend validates and processes file
+5. Backend uploads to storage (S3, local, etc.)
+6. Backend saves file URL/metadata to database
+7. Backend returns success response with file info
+
+---
+
+## Security Considerations
+
+### Authentication Security
+- Strong password requirements (min length, complexity)
+- Password hashing with bcrypt/argon2
+- Rate limiting on auth endpoints
+- Account lockout after failed attempts
+- Secure session management
+- CSRF protection
+- XSS protection
+
+### API Security
+- Input validation and sanitization
+- SQL injection prevention (ORM/parameterized queries)
+- Rate limiting on all endpoints
+- CORS configuration
+- Authentication required for sensitive endpoints
+- Role-based access control
+
+### Data Protection
+- Encryption at rest for sensitive data
+- HTTPS/TLS in production
+- Environment variables for secrets
+- No secrets in version control
+- Regular security audits
+- Data backup strategy
+
+---
+
+## Data Privacy & Compliance
+
+### GDPR Compliance (if applicable)
+- **Right to Access**: Users can request their data
+- **Right to Erasure**: Users can delete their account and data
+- **Right to Portability**: Users can export their data
+- **Right to Rectification**: Users can update their information
+- **Consent Management**: Clear consent for data collection
+- **Privacy Policy**: Clear, accessible privacy policy
+- **Data Retention**: Define and implement retention policies
+
+### Privacy by Design
+- **Minimal Data Collection**: Only collect necessary data
+- **Data Anonymization**: Anonymize data where possible
+- **Purpose Limitation**: Use data only for stated purposes
+- **Storage Limitation**: Delete data when no longer needed
+- **Encryption**: Encrypt sensitive data in transit and at rest
+- **Access Controls**: Strict access controls for PII
+
+### Cookie Policy & Consent
+- **Cookie Consent Banner**: Implement consent management
+- **Cookie Categories**: Essential, Functional, Analytics, Marketing
+- **Opt-out Options**: Allow users to reject non-essential cookies
+- **Cookie Policy Page**: Document all cookies used
+
+### Data Handling Procedures
+```typescript
+// User data deletion
+async function deleteUserData(userId: string) {
+  // 1. Delete user-generated content
+  await prisma.userContent.deleteMany({ where: { userId } });
+  
+  // 2. Anonymize analytics data
+  await prisma.analytics.updateMany({
+    where: { userId },
+    data: { userId: 'DELETED_USER' }
+  });
+  
+  // 3. Delete user account
+  await prisma.user.delete({ where: { id: userId } });
+  
+  // 4. Remove from external services
+  await emailService.unsubscribe(userId);
+  
+  // 5. Log the deletion for compliance
+  await auditLog.create({ action: 'USER_DELETED', userId });
+}
+
+// Data export
+async function exportUserData(userId: string) {
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  const content = await prisma.userContent.findMany({ where: { userId } });
+  // ... gather all user data
+  return {
+    user,
+    content,
+    // Include all user-related data
+  };
+}
+```
+
+### PII Handling
+- **Identify PII**: Name, email, phone, address, IP, etc.
+- **Secure Storage**: Hash/encrypt PII where appropriate
+- **Access Logging**: Log all PII access
+- **Minimal Exposure**: Don't expose PII in URLs, logs, or errors
+- **Third-Party Sharing**: Document and get consent
+
+---
+
+## Performance Optimization
+
+### Frontend Performance
+
+#### Core Web Vitals Targets
+- **LCP (Largest Contentful Paint)**: < 2.5s
+- **FID (First Input Delay)**: < 100ms
+- **CLS (Cumulative Layout Shift)**: < 0.1
+- **FCP (First Contentful Paint)**: < 1.8s
+- **TTFB (Time to First Byte)**: < 600ms
+
+#### Performance Budget
+```javascript
+// webpack-bundle-analyzer or similar
+{
+  "budgets": [
+    {
+      "type": "initial",
+      "maximumWarning": "500kb",
+      "maximumError": "1mb"
+    },
+    {
+      "type": "anyComponentStyle",
+      "maximumWarning": "5kb",
+      "maximumError": "10kb"
+    }
+  ]
+}
+```
+
+#### Code Splitting & Lazy Loading
+```typescript
+// Route-based code splitting
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Profile = lazy(() => import('./pages/Profile'));
+
+// Component-based lazy loading
+const HeavyChart = lazy(() => import('./components/HeavyChart'));
+
+// Dynamic imports for large libraries
+const loadPdfViewer = () => import('react-pdf');
+```
+
+#### Image Optimization
+- **Next.js Image**: Use `next/image` for automatic optimization
+- **Responsive Images**: Serve different sizes for different devices
+- **Modern Formats**: WebP/AVIF with fallbacks
+- **Lazy Loading**: Load images below the fold lazily
+- **CDN**: Serve images from CDN
+- **Compression**: Compress images (TinyPNG, ImageOptim)
+- **Dimensions**: Specify width/height to prevent CLS
+
+```typescript
+// Example with next/image
+<Image
+  src="/hero.jpg"
+  alt="Hero"
+  width={1200}
+  height={600}
+  priority // for above-the-fold images
+  placeholder="blur"
+  quality={85}
+/>
+```
+
+#### Asset Optimization
+- **Minification**: Minify CSS, JS, HTML
+- **Compression**: Enable gzip/brotli compression
+- **Tree Shaking**: Remove unused code
+- **Dead Code Elimination**: Remove unreachable code
+- **CSS Purging**: Remove unused CSS (Tailwind purge)
+- **Font Optimization**: Use `font-display: swap`, subset fonts
+
+#### Caching Strategy
+```typescript
+// Next.js cache headers
+export const revalidate = 3600; // ISR: revalidate every hour
+
+// Service Worker caching (PWA)
+// Cache-first for static assets
+// Network-first for dynamic content
+
+// Browser caching via headers
+res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+```
+
+#### React Performance
+- **Memoization**: Use `React.memo`, `useMemo`, `useCallback`
+- **Virtual Lists**: Use `react-window` or `react-virtuoso` for long lists
+- **Avoid Re-renders**: Optimize component re-renders
+- **Code Splitting**: Split large components
+- **Suspense**: Use React Suspense for loading states
+
+```typescript
+// Memoization example
+const MemoizedComponent = React.memo(({ data }) => {
+  return <ExpensiveComponent data={data} />;
+});
+
+const expensiveCalculation = useMemo(() => {
+  return computeExpensiveValue(a, b);
+}, [a, b]);
+
+const handleClick = useCallback(() => {
+  doSomething(a, b);
+}, [a, b]);
+```
+
+### Backend Performance
+
+#### Database Optimization
+- **Indexing**: Create indexes on frequently queried fields
+- **Query Optimization**: Use explain/analyze to optimize queries
+- **Connection Pooling**: Reuse database connections
+- **Pagination**: Implement cursor-based or offset pagination
+- **N+1 Prevention**: Use `include`/`select` to avoid N+1 queries
+- **Caching**: Cache frequent queries with Redis
+
+```prisma
+// Prisma index examples
+model User {
+  id       String   @id @default(cuid())
+  email    String   @unique
+  username String   @unique
+  
+  @@index([email])
+  @@index([username])
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  title     String
+  createdAt DateTime @default(now())
+  
+  @@index([createdAt])
+  @@index([title])
+}
+```
+
+#### API Optimization
+- **Compression**: Use compression middleware (gzip/brotli)
+- **Response Caching**: Cache API responses
+- **Rate Limiting**: Prevent abuse and DDoS
+- **Pagination**: Always paginate large datasets
+- **Field Selection**: Allow clients to select fields (GraphQL-style)
+- **ETags**: Implement ETags for conditional requests
+
+```typescript
+// Redis caching example
+async function getCachedData(key: string) {
+  const cached = await redis.get(key);
+  if (cached) return JSON.parse(cached);
+  
+  const data = await fetchFromDatabase();
+  await redis.setex(key, 3600, JSON.stringify(data)); // 1 hour
+  return data;
+}
+
+// Compression middleware
+app.use(compression({
+  filter: (req, res) => {
+    if (req.headers['x-no-compression']) return false;
+    return compression.filter(req, res);
+  },
+  level: 6
+}));
+```
+
+#### Background Jobs
+- **Queue System**: Use Bull/BullMQ for background jobs
+- **Async Processing**: Don't block API responses
+- **Job Retries**: Implement retry logic for failed jobs
+- **Monitoring**: Monitor job queues and failures
+
+```typescript
+// Bull queue example
+import Queue from 'bull';
+
+const emailQueue = new Queue('email', process.env.REDIS_URL);
+
+// Producer
+emailQueue.add('welcome-email', { userId, email });
+
+// Consumer
+emailQueue.process('welcome-email', async (job) => {
+  await sendWelcomeEmail(job.data.email);
+});
+```
+
+### Infrastructure Performance
+- **CDN**: Use CDN for static assets and edge caching
+- **Load Balancing**: Distribute traffic across servers
+- **Auto-scaling**: Scale based on traffic
+- **Database Read Replicas**: Distribute read queries
+- **Edge Functions**: Deploy functions at the edge (Cloudflare Workers)
+
+---
+
+## Error Handling & Reliability
+
+### Frontend Error Handling
+
+#### Error Boundaries
+```typescript
+class ErrorBoundary extends React.Component {
+  state = { hasError: false, error: null };
+  
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error };
+  }
+  
+  componentDidCatch(error, errorInfo) {
+    // Log to error reporting service
+    Sentry.captureException(error, { extra: errorInfo });
+  }
+  
+  render() {
+    if (this.state.hasError) {
+      return <ErrorFallback error={this.state.error} />;
+    }
+    return this.props.children;
+  }
+}
+```
+
+#### API Error Handling
+```typescript
+// Centralized error handling
+async function apiRequest(url: string, options: RequestInit) {
+  try {
+    const response = await fetch(url, options);
+    
+    if (!response.ok) {
+      const error = await response.json();
+      throw new APIError(error.message, response.status, error.code);
+    }
+    
+    return await response.json();
+  } catch (error) {
+    if (error instanceof APIError) {
+      // Handle API errors
+      handleAPIError(error);
+    } else {
+      // Handle network errors
+      handleNetworkError(error);
+    }
+    throw error;
+  }
+}
+
+// User-friendly error messages
+const errorMessages = {
+  NETWORK_ERROR: 'Unable to connect. Please check your internet connection.',
+  UNAUTHORIZED: 'Please log in to continue.',
+  FORBIDDEN: 'You do not have permission to perform this action.',
+  NOT_FOUND: 'The requested resource was not found.',
+  SERVER_ERROR: 'Something went wrong. Please try again later.',
+  VALIDATION_ERROR: 'Please check your input and try again.',
+};
+```
+
+#### Retry Logic
+```typescript
+async function fetchWithRetry(url: string, options: RequestInit, retries = 3) {
+  for (let i = 0; i < retries; i++) {
+    try {
+      return await fetch(url, options);
+    } catch (error) {
+      if (i === retries - 1) throw error;
+      await new Promise(resolve => setTimeout(resolve, 1000 * Math.pow(2, i)));
+    }
+  }
+}
+```
+
+### Backend Error Handling
+
+#### Global Error Middleware
+```typescript
+// Express error middleware
+app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+  // Log error
+  logger.error(err, {
+    url: req.url,
+    method: req.method,
+    userId: req.user?.id,
+    stack: err.stack
+  });
+  
+  // Send to error tracking
+  Sentry.captureException(err, {
+    user: { id: req.user?.id },
+    extra: { url: req.url, method: req.method }
+  });
+  
+  // Send user-friendly response
+  if (err instanceof ValidationError) {
+    return res.status(400).json({ error: err.message, fields: err.fields });
+  }
+  
+  if (err instanceof AuthenticationError) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
+  
+  if (err instanceof AuthorizationError) {
+    return res.status(403).json({ error: 'Permission denied' });
+  }
+  
+  // Generic error
+  res.status(500).json({ error: 'Internal server error' });
+});
+```
+
+#### Custom Error Classes
+```typescript
+class AppError extends Error {
+  constructor(
+    public message: string,
+    public statusCode: number,
+    public code?: string,
+    public isOperational = true
+  ) {
+    super(message);
+    Object.setPrototypeOf(this, AppError.prototype);
+  }
+}
+
+class ValidationError extends AppError {
+  constructor(message: string, public fields?: Record<string, string>) {
+    super(message, 400, 'VALIDATION_ERROR');
+  }
+}
+
+class AuthenticationError extends AppError {
+  constructor(message = 'Authentication required') {
+    super(message, 401, 'UNAUTHORIZED');
+  }
+}
+
+class AuthorizationError extends AppError {
+  constructor(message = 'Permission denied') {
+    super(message, 403, 'FORBIDDEN');
+  }
+}
+
+class NotFoundError extends AppError {
+  constructor(resource: string) {
+    super(`${resource} not found`, 404, 'NOT_FOUND');
+  }
+}
+```
+
+#### Database Error Handling
+```typescript
+try {
+  await prisma.user.create({ data: userData });
+} catch (error) {
+  if (error.code === 'P2002') {
+    throw new ValidationError('Email already exists', { email: 'Already taken' });
+  }
+  throw error;
+}
+```
+
+### Monitoring & Logging
+
+#### Error Tracking
+- **Sentry**: Track frontend and backend errors
+- **LogRocket**: Session replay for debugging
+- **Source Maps**: Upload source maps for better stack traces
+
+#### Application Monitoring
+```typescript
+// Custom monitoring
+const metrics = {
+  recordAPICall: (endpoint: string, duration: number, status: number) => {
+    // Send to monitoring service
+  },
+  recordError: (error: Error, context: any) => {
+    // Send to error tracking
+  },
+  recordPerformance: (metric: string, value: number) => {
+    // Send to APM
+  }
+};
+
+// Middleware for API monitoring
+app.use((req, res, next) => {
+  const start = Date.now();
+  
+  res.on('finish', () => {
+    const duration = Date.now() - start;
+    metrics.recordAPICall(req.path, duration, res.statusCode);
+  });
+  
+  next();
+});
+```
+
+#### Health Checks
+```typescript
+// Health check endpoint
+app.get('/health', async (req, res) => {
+  const checks = {
+    database: await checkDatabase(),
+    redis: await checkRedis(),
+    externalAPI: await checkExternalAPI(),
+  };
+  
+  const healthy = Object.values(checks).every(v => v);
+  
+  res.status(healthy ? 200 : 503).json({
+    status: healthy ? 'healthy' : 'unhealthy',
+    checks,
+    timestamp: new Date().toISOString()
+  });
+});
+```
+
+---
+
+## UI/UX Excellence
+
+### Design System Implementation
+
+#### Design Tokens
+```typescript
+// design-tokens.ts
+export const tokens = {
+  colors: {
+    primary: {
+      50: '#...',
+      100: '#...',
+      // ... 900
+    },
+    // All color scales
+  },
+  spacing: {
+    xs: '0.25rem',
+    sm: '0.5rem',
+    md: '1rem',
+    lg: '1.5rem',
+    xl: '2rem',
+    '2xl': '3rem',
+    // ...
+  },
+  typography: {
+    fontSizes: {
+      xs: '0.75rem',
+      sm: '0.875rem',
+      base: '1rem',
+      lg: '1.125rem',
+      // ...
+    },
+    fontWeights: {
+      normal: 400,
+      medium: 500,
+      semibold: 600,
+      bold: 700,
+    },
+    lineHeights: {
+      tight: 1.25,
+      normal: 1.5,
+      relaxed: 1.75,
+    },
+  },
+  shadows: {
+    sm: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+    md: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+    lg: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
+    // ...
+  },
+  borderRadius: {
+    sm: '0.25rem',
+    md: '0.375rem',
+    lg: '0.5rem',
+    xl: '0.75rem',
+    full: '9999px',
+  },
+};
+```
+
+#### Component Guidelines
+- **Consistency**: Use design system components
+- **Reusability**: Create reusable components
+- **Composition**: Favor composition over inheritance
+- **Props API**: Clear, consistent props interface
+- **Documentation**: Document components with Storybook
+
+#### Accessibility Standards
+- **WCAG 2.1 AA**: Minimum compliance level
+- **Keyboard Navigation**: All interactive elements accessible via keyboard
+- **Focus Management**: Clear focus indicators, logical focus order
+- **ARIA Labels**: Proper ARIA attributes for screen readers
+- **Color Contrast**: Minimum 4.5:1 for normal text, 3:1 for large text
+- **Alt Text**: Descriptive alt text for images
+- **Form Labels**: Proper labels for form inputs
+- **Error Messages**: Clear, accessible error messages
+
+```typescript
+// Accessible button component
+interface ButtonProps {
+  children: React.ReactNode;
+  onClick?: () => void;
+  disabled?: boolean;
+  'aria-label'?: string;
+  'aria-describedby'?: string;
+}
+
+const Button = ({
+  children,
+  onClick,
+  disabled,
+  'aria-label': ariaLabel,
+  'aria-describedby': ariaDescribedBy,
+}: ButtonProps) => (
+  <button
+    onClick={onClick}
+    disabled={disabled}
+    aria-label={ariaLabel}
+    aria-describedby={ariaDescribedBy}
+    className="focus:outline-none focus:ring-2 focus:ring-primary"
+  >
+    {children}
+  </button>
+);
+```
+
+### User Experience Patterns
+
+#### Loading States
+- **Skeleton Loaders**: Show content structure while loading
+- **Progressive Loading**: Load critical content first
+- **Optimistic Updates**: Update UI before server confirmation
+- **Loading Indicators**: Clear feedback for all async operations
+
+```typescript
+// Skeleton loader example
+const PostSkeleton = () => (
+  <div className="animate-pulse">
+    <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
+    <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+  </div>
+);
+
+// Optimistic update
+const [posts, setPosts] = useState([]);
+
+const addPost = async (newPost) => {
+  // Optimistic update
+  const tempId = `temp-${Date.now()}`;
+  setPosts([{ ...newPost, id: tempId }, ...posts]);
+  
+  try {
+    const savedPost = await api.createPost(newPost);
+    // Replace temp post with real one
+    setPosts(prev => prev.map(p => p.id === tempId ? savedPost : p));
+  } catch (error) {
+    // Rollback on error
+    setPosts(prev => prev.filter(p => p.id !== tempId));
+    showError('Failed to create post');
+  }
+};
+```
+
+#### Empty States
+- **Helpful Messages**: Explain why content is empty
+- **Call-to-Action**: Guide users on what to do next
+- **Illustrations**: Visual feedback for empty states
+
+#### Error States
+- **User-Friendly Messages**: Avoid technical jargon
+- **Recovery Actions**: Provide clear next steps
+- **Contact Support**: Easy way to get help
+
+#### Success Feedback
+- **Toast Notifications**: Non-intrusive success messages
+- **Visual Confirmation**: Check marks, color changes
+- **Animations**: Subtle animations for successful actions
+
+### Form UX Best Practices
+- **Inline Validation**: Real-time feedback as users type
+- **Clear Labels**: Descriptive labels for all inputs
+- **Help Text**: Context and examples for complex fields
+- **Error Messages**: Specific, actionable error messages
+- **Disabled State**: Disable submit until form is valid
+- **Auto-focus**: Focus first field on page load
+- **Progress Indicators**: Show progress in multi-step forms
+
+```typescript
+// Form with validation
+const { register, handleSubmit, formState: { errors } } = useForm({
+  resolver: zodResolver(schema),
+  mode: 'onBlur', // Validate on blur
+});
+
+<form onSubmit={handleSubmit(onSubmit)}>
+  <div>
+    <label htmlFor="email">Email</label>
+    <input
+      id="email"
+      {...register('email')}
+      aria-invalid={errors.email ? 'true' : 'false'}
+      aria-describedby={errors.email ? 'email-error' : undefined}
+    />
+    {errors.email && (
+      <span id="email-error" role="alert">
+        {errors.email.message}
+      </span>
+    )}
+  </div>
+</form>
+```
+
+### Mobile-First Design
+- **Touch Targets**: Minimum 44x44px for touch elements
+- **Responsive Typography**: Adjust font sizes for mobile
+- **Mobile Navigation**: Hamburger menu, bottom navigation
+- **Swipe Gestures**: Native-feeling swipe interactions
+- **Viewport Units**: Use vh/vw sparingly, consider mobile keyboards
+
+---
+
+## Quality Assurance & Testing
+
+### Testing Strategy
+
+#### Unit Tests
+- **Coverage Target**: >80% for business logic
+- **Test Framework**: Jest/Vitest
+- **What to Test**: Pure functions, utilities, business logic
+
+```typescript
+// Example unit test
+describe('calculateTotal', () => {
+  it('should calculate total with tax', () => {
+    const items = [{ price: 100, quantity: 2 }];
+    const taxRate = 0.1;
+    expect(calculateTotal(items, taxRate)).toBe(220);
+  });
+  
+  it('should handle empty cart', () => {
+    expect(calculateTotal([], 0.1)).toBe(0);
+  });
+});
+```
+
+#### Integration Tests
+- **API Tests**: Test API endpoints
+- **Database Tests**: Test database operations
+- **Test Database**: Use separate test database
+
+```typescript
+// API integration test
+describe('POST /api/auth/register', () => {
+  it('should create a new user', async () => {
+    const response = await request(app)
+      .post('/api/auth/register')
+      .send({ email: 'test@test.com', password: 'Password123!' });
+    
+    expect(response.status).toBe(201);
+    expect(response.body).toHaveProperty('id');
+  });
+  
+  it('should reject duplicate email', async () => {
+    await createUser({ email: 'test@test.com' });
+    
+    const response = await request(app)
+      .post('/api/auth/register')
+      .send({ email: 'test@test.com', password: 'Password123!' });
+    
+    expect(response.status).toBe(400);
+  });
+});
+```
+
+#### E2E Tests
+- **Critical Paths**: Test main user flows
+- **Framework**: Playwright/Cypress
+- **Test Environments**: Separate staging environment
+
+```typescript
+// Playwright E2E test
+test('user can register and login', async ({ page }) => {
+  await page.goto('/register');
+  await page.fill('[name="email"]', 'test@test.com');
+  await page.fill('[name="password"]', 'Password123!');
+  await page.click('button[type="submit"]');
+  
+  await page.waitForURL('/dashboard');
+  await expect(page.locator('h1')).toContainText('Dashboard');
+});
+```
+
+#### Visual Regression Tests
+- **Screenshot Comparison**: Catch unintended UI changes
+- **Tools**: Percy, Chromatic, BackstopJS
+
+#### Accessibility Tests
+- **Automated**: axe-core, Lighthouse
+- **Manual**: Screen reader testing, keyboard navigation
+
+```typescript
+// Accessibility test
+import { axe } from 'jest-axe';
+
+test('should have no accessibility violations', async () => {
+  const { container } = render(<Component />);
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+});
+```
+
+### QA Checklist
+
+#### Pre-Launch Checklist
+- [ ] All critical user flows tested
+- [ ] Cross-browser testing (Chrome, Firefox, Safari, Edge)
+- [ ] Mobile responsiveness tested on real devices
+- [ ] Accessibility audit passed
+- [ ] Performance benchmarks met (Lighthouse score >90)
+- [ ] Security audit completed
+- [ ] All forms validated properly
+- [ ] Error states tested
+- [ ] Loading states work correctly
+- [ ] 404 and error pages in place
+- [ ] SEO meta tags configured
+- [ ] Analytics tracking verified
+- [ ] Legal pages (Terms, Privacy) in place
+- [ ] Email templates tested
+- [ ] Database migrations tested
+- [ ] Backup and restore tested
+- [ ] Monitoring and alerts configured
+- [ ] SSL certificate configured
+- [ ] Environment variables set
+- [ ] API documentation complete
+
+### Bug Tracking & Management
+- **Issue Tracker**: GitHub Issues/Jira/Linear
+- **Bug Priority**: Critical, High, Medium, Low
+- **Bug Lifecycle**: New → Assigned → In Progress → Testing → Closed
+- **Reproduction Steps**: Always include steps to reproduce
+- **Screenshots**: Attach screenshots/videos when relevant
+
+---
+
+## Internationalization (i18n)
+
+### i18n Implementation
+```typescript
+// i18n setup with next-intl
+import { createIntl, createIntlCache } from 'react-intl';
+
+// Translations
+const messages = {
+  en: {
+    'nav.home': 'Home',
+    'nav.about': 'About',
+    'form.email': 'Email',
+    'form.password': 'Password',
+    'button.submit': 'Submit',
+    'error.required': '{field} is required',
+  },
+  es: {
+    'nav.home': 'Inicio',
+    'nav.about': 'Acerca de',
+    // ...
+  },
+};
+
+// Usage
+<FormattedMessage id="nav.home" />
+<FormattedMessage id="error.required" values={{ field: 'Email' }} />
+```
+
+### i18n Best Practices
+- **Separate Content**: Keep translations in separate files
+- **Pluralization**: Handle plural forms correctly
+- **Date/Time Formatting**: Use locale-aware formatting
+- **Number Formatting**: Format numbers according to locale
+- **RTL Support**: Support right-to-left languages
+- **Translation Keys**: Use descriptive, namespaced keys
+- **Default Language**: Always provide default language fallback
+
+---
+
+## SEO Optimization
+
+### Technical SEO
+```typescript
+// Next.js metadata
+export const metadata = {
+  title: 'Page Title | Site Name',
+  description: 'Page description (150-160 characters)',
+  keywords: ['keyword1', 'keyword2'],
+  openGraph: {
+    title: 'Page Title',
+    description: 'OG description',
+    images: ['/og-image.jpg'],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Page Title',
+    description: 'Twitter description',
+    images: ['/twitter-image.jpg'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+```
+
+### SEO Best Practices
+- **Meta Tags**: Title, description, OG tags for all pages
+- **Semantic HTML**: Use proper HTML5 semantic elements
+- **Heading Hierarchy**: Proper h1-h6 structure
+- **Alt Text**: Descriptive alt text for all images
+- **Sitemap**: Generate XML sitemap
+- **Robots.txt**: Configure robots.txt
+- **Canonical URLs**: Set canonical URLs for duplicate content
+- **Structured Data**: Add schema.org markup
+- **Performance**: Fast load times improve SEO
+- **Mobile-Friendly**: Responsive design is critical
+
+---
+
+## Progressive Web App (PWA) Features
+
+### PWA Implementation
+```typescript
+// next.config.js with PWA
+const withPWA = require('next-pwa')({
+  dest: 'public',
+  register: true,
+  skipWaiting: true,
+  disable: process.env.NODE_ENV === 'development',
+});
+
+module.exports = withPWA({
+  // Next.js config
+});
+```
+
+### PWA Features
+- **Manifest**: Web app manifest for install prompt
+- **Service Worker**: Offline functionality
+- **Push Notifications**: Re-engage users
+- **Add to Home Screen**: Native app-like experience
+- **Offline Mode**: Cache critical resources
+- **Background Sync**: Sync data when online
+
+```json
+// manifest.json
+{
+  "name": "App Name",
+  "short_name": "App",
+  "description": "App description",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+```
+
+---
+
+## Implementation Roadmap
+
+### Phase 1: Foundation & Core Setup
+**Goal**: Establish project structure, development environment, and basic infrastructure.
+
+**Tasks**:
+- Initialize frontend and backend projects
+- Set up version control (Git)
+- Configure TypeScript and linting
+- Set up database with ORM
+- Implement authentication system (register, login, logout)
+- Create basic UI layout (header, footer, routing)
+- Set up environment variables
+- Configure Docker/containerization
+- Deploy development environment
+
+**Deliverables**: Working authentication, basic layout, development environment
+
+---
+
+### Phase 2: Core Features Development
+**Goal**: Build primary application features and functionality.
+
+**Tasks**:
+- Design and implement database schema
+- Create API endpoints for core resources
+- Build main feature pages (CRUD operations)
+- Implement user dashboard
+- Add user profile management
+- Set up file upload (if needed)
+- Implement search and filtering
+- Add pagination
+- Create responsive UI components
+
+**Deliverables**: Core features working end-to-end, responsive UI
+
+---
+
+### Phase 3: Enhanced Features & UX
+**Goal**: Add advanced features and improve user experience.
+
+**Tasks**:
+- Implement real-time features (if applicable)
+- Add notifications system
+- Create admin panel and user management
+- Implement role-based access control
+- Add email functionality (verification, notifications)
+- Enhance UI with animations and micro-interactions
+- Implement advanced search and filters
+- Add analytics tracking
+- Create user onboarding flow
+
+**Deliverables**: Enhanced UX, admin features, notifications
+
+---
+
+### Phase 4: Testing & Quality Assurance
+**Goal**: Ensure application stability, security, and performance.
+
+**Tasks**:
+- Write unit tests (backend business logic)
+- Write integration tests (API endpoints)
+- Write E2E tests (critical user flows)
+- Security audit and penetration testing
+- Performance optimization
+- Load testing
+- Cross-browser testing
+- Mobile responsiveness testing
+- Accessibility audit
+- Fix bugs and issues
+
+**Deliverables**: Test coverage >80%, secure and performant application
+
+---
+
+### Phase 5: Polish & Optimization
+**Goal**: Refine UI/UX, optimize performance, and prepare for launch.
+
+**Tasks**:
+- UI/UX polish and refinement
+- Performance optimization (lazy loading, code splitting)
+- SEO optimization
+- Image optimization
+- Database query optimization
+- Caching implementation
+- Error handling improvements
+- Documentation (user guides, API docs)
+- Legal pages (Terms, Privacy Policy)
+
+**Deliverables**: Production-ready application
+
+---
+
+### Phase 6: Deployment & Launch
+**Goal**: Deploy to production and launch application.
+
+**Tasks**:
+- Set up production infrastructure
+- Configure CI/CD pipeline
+- Database migration to production
+- SSL/TLS certificate setup
+- Domain configuration
+- Set up monitoring and logging
+- Production deployment
+- Post-launch monitoring
+- Bug fixes and hotfixes
+- User feedback collection
+
+**Deliverables**: Live application, monitoring in place
+
+---
+
+### Phase 7: Post-Launch & Iteration
+**Goal**: Maintain, improve, and scale application based on user feedback.
+
+**Tasks**:
+- Monitor application metrics and errors
+- Collect and analyze user feedback
+- Plan feature iterations
+- Regular security updates
+- Performance monitoring and optimization
+- Scale infrastructure as needed
+- A/B testing for improvements
+- Regular backups
+- Documentation updates
+
+**Deliverables**: Stable, scalable, continuously improving application
+
+---
+
+## File Structure
+
+```
+project-root/
+├── frontend/
+│   ├── public/
+│   │   ├── favicon.ico
+│   │   └── images/
+│   ├── src/
+│   │   ├── app/                    # Next.js app directory (if using App Router)
+│   │   │   ├── (auth)/
+│   │   │   │   ├── login/
+│   │   │   │   └── register/
+│   │   │   ├── (dashboard)/
+│   │   │   │   ├── dashboard/
+│   │   │   │   ├── profile/
+│   │   │   │   └── settings/
+│   │   │   ├── api/                # API routes (if Next.js)
+│   │   │   ├── layout.tsx
+│   │   │   └── page.tsx
+│   │   ├── components/             # Reusable components
+│   │   │   ├── ui/                 # Base UI components
+│   │   │   │   ├── button.tsx
+│   │   │   │   ├── card.tsx
+│   │   │   │   ├── input.tsx
+│   │   │   │   ├── dialog.tsx
+│   │   │   │   └── ...
+│   │   │   ├── forms/              # Form components
+│   │   │   ├── layouts/            # Layout components
+│   │   │   │   ├── Header.tsx
+│   │   │   │   ├── Footer.tsx
+│   │   │   │   └── Sidebar.tsx
+│   │   │   └── [feature]/          # Feature-specific components
+│   │   ├── lib/                    # Utility functions
+│   │   │   ├── api.ts              # API client
+│   │   │   ├── auth.ts             # Auth utilities
+│   │   │   ├── utils.ts            # General utilities
+│   │   │   └── constants.ts
+│   │   ├── hooks/                  # Custom React hooks
+│   │   │   ├── useAuth.ts
+│   │   │   ├── useUser.ts
+│   │   │   └── [feature]Hooks.ts
+│   │   ├── store/                  # State management
+│   │   │   ├── authStore.ts
+│   │   │   ├── userStore.ts
+│   │   │   └── [feature]Store.ts
+│   │   ├── types/                  # TypeScript types
+│   │   │   ├── index.ts
+│   │   │   ├── auth.types.ts
+│   │   │   └── [feature].types.ts
+│   │   ├── styles/                 # Global styles
+│   │   │   └── globals.css
+│   │   └── config/                 # Configuration
+│   │       └── site.ts
+│   ├── .env.local
+│   ├── .env.production
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── tailwind.config.js
+│   ├── next.config.js              # Next.js config
+│   └── postcss.config.js
+│
+├── backend/
+│   ├── src/
+│   │   ├── index.ts                # Application entry point
+│   │   ├── server.ts               # Server setup
+│   │   ├── config/                 # Configuration
+│   │   │   ├── database.ts
+│   │   │   ├── env.ts
+│   │   │   └── constants.ts
+│   │   ├── middleware/             # Express middleware
+│   │   │   ├── auth.middleware.ts
+│   │   │   ├── error.middleware.ts
+│   │   │   ├── validation.middleware.ts
+│   │   │   └── rateLimit.middleware.ts
+│   │   ├── routes/                 # API routes
+│   │   │   ├── index.ts
+│   │   │   ├── auth.routes.ts
+│   │   │   ├── user.routes.ts
+│   │   │   └── [feature].routes.ts
+│   │   ├── controllers/            # Route controllers
+│   │   │   ├── auth.controller.ts
+│   │   │   ├── user.controller.ts
+│   │   │   └── [feature].controller.ts
+│   │   ├── services/               # Business logic
+│   │   │   ├── auth.service.ts
+│   │   │   ├── email.service.ts
+│   │   │   ├── user.service.ts
+│   │   │   └── [feature].service.ts
+│   │   ├── models/                 # Database models (if not using Prisma)
+│   │   ├── validators/             # Input validation schemas
+│   │   │   ├── auth.validator.ts
+│   │   │   └── [feature].validator.ts
+│   │   ├── types/                  # TypeScript types
+│   │   │   └── index.ts
+│   │   └── utils/                  # Utility functions
+│   │       ├── jwt.ts
+│   │       ├── password.ts
+│   │       └── helpers.ts
+│   ├── prisma/                     # Prisma ORM
+│   │   ├── schema.prisma
+│   │   ├── migrations/
+│   │   └── seed.ts
+│   ├── tests/                      # Test files
+│   │   ├── unit/
+│   │   ├── integration/
+│   │   └── e2e/
+│   ├── .env
+│   ├── .env.example
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── Dockerfile
+│
+├── shared/                         # Shared code between frontend and backend
+│   ├── types/                      # Shared TypeScript types
+│   │   ├── user.types.ts
+│   │   ├── api.types.ts
+│   │   └── [feature].types.ts
+│   ├── constants/                  # Shared constants
+│   ├── utils/                      # Shared utilities
+│   └── validators/                 # Shared validation schemas
+│
+├── docs/                           # Documentation
+│   ├── API.md
+│   ├── SETUP.md
+│   └── CONTRIBUTING.md
+│
+├── .github/                        # GitHub specific
+│   └── workflows/
+│       ├── ci.yml
+│       └── deploy.yml
+│
+├── docker-compose.yml
+├── .gitignore
+├── .env.example
+├── README.md
+├── LICENSE
+└── package.json                    # Root package.json for workspace
+```
+
+---
+
+## Initial Phase Implementation Guide
+
+### Phase 1 Detailed Steps
+
+#### 1. Project Initialization
+
+##### Frontend Setup
+Create and configure the frontend application:
+
+**`frontend/package.json`**
+- Initialize Next.js/React project with TypeScript
+- Install core dependencies: UI library, styling, state management
+- Configure scripts for dev, build, and start
+
+**`frontend/tsconfig.json`**
+- Configure TypeScript with strict mode
+- Set up path aliases (@/ for src/)
+- Enable modern features
+
+**`frontend/tailwind.config.js`**
+- Configure Tailwind with custom color palette
+- Add custom utilities and plugins
+- Set up content paths
+
+**`frontend/src/styles/globals.css`**
+- Define CSS variables for color palette
+- Apply base styles
+- Set up custom utility classes
+
+##### Backend Setup
+Create and configure the backend application:
+
+**`backend/package.json`**
+- Initialize Node.js project with TypeScript
+- Install core dependencies: Express/Fastify, Prisma, authentication libraries
+- Configure scripts for dev, build, and start
+
+**`backend/tsconfig.json`**
+- Configure TypeScript with strict mode
+- Set up path aliases
+- Configure module resolution
+
+**`backend/prisma/schema.prisma`**
+- Define database connection
+- Create User and Session models
+- Set up initial schema
+
+**`backend/src/config/env.ts`**
+- Load and validate environment variables
+- Export typed configuration object
+
+#### 2. Authentication Implementation
+
+**`backend/src/services/auth.service.ts`**
+- Register user function (hash password, create user)
+- Login function (verify credentials, generate tokens)
+- Logout function (invalidate session/token)
+- Password reset functionality
+- Email verification
+
+**`backend/src/middleware/auth.middleware.ts`**
+- JWT verification middleware
+- Session validation middleware
+- Role-based authorization middleware
+
+**`backend/src/controllers/auth.controller.ts`**
+- Handle auth HTTP requests
+- Call auth service methods
+- Return appropriate responses
+
+**`backend/src/routes/auth.routes.ts`**
+- Define auth endpoints
+- Apply validation middleware
+- Connect to controllers
+
+**`frontend/src/lib/api.ts`**
+- API client setup with interceptors
+- Request/response handling
+- Error handling
+
+**`frontend/src/store/authStore.ts`**
+- Auth state management
+- Login/logout/register actions
+- Token storage and retrieval
+
+**`frontend/src/app/(auth)/login/page.tsx`**
+- Login form with validation
+- Error handling and feedback
+- Redirect after successful login
+
+**`frontend/src/app/(auth)/register/page.tsx`**
+- Registration form with validation
+- Password strength indicator
+- Email verification notice
+
+#### 3. Core Layout Components
+
+**`frontend/src/components/layouts/Header.tsx`**
+- Logo and branding
+- Navigation menu (desktop and mobile)
+- User menu dropdown
+- Theme toggle
+- Authentication status display
+
+**`frontend/src/components/layouts/Footer.tsx`**
+- Links to important pages
+- Social media links
+- Copyright and legal links
+
+**`frontend/src/components/ui/[component].tsx`**
+- Implement or configure UI components from shadcn/ui
+- Customize styling to match brand
+- Ensure accessibility
+
+**`frontend/src/app/layout.tsx`**
+- Root layout with providers
+- Global navigation
+- Theme provider
+- Auth provider
+
+#### 4. Protected Routes & Middleware
+
+**`frontend/src/middleware.ts`** (Next.js middleware)
+- Check authentication status
+- Redirect unauthenticated users
+- Handle protected routes
+
+**`frontend/src/hooks/useAuth.ts`**
+- Custom hook for auth state
+- Helper functions for auth checks
+- Loading and error states
+
+#### 5. Dashboard Implementation
+
+**`frontend/src/app/(dashboard)/dashboard/page.tsx`**
+- Overview of user activity
+- Statistics and metrics
+- Quick actions
+- Recent items
+
+**`frontend/src/app/(dashboard)/profile/page.tsx`**
+- Display user information
+- Profile edit form
+- Avatar upload
+- Account settings
+
+#### 6. Database Migrations & Seeding
+
+**`backend/prisma/migrations/`**
+- Run initial migration: `npx prisma migrate dev --name init`
+- Create seed data for development
+
+**`backend/prisma/seed.ts`**
+- Create admin user
+- Create sample data
+- Run with: `npx prisma db seed`
+
+#### 7. Development Environment
+
+**`docker-compose.yml`**
+- Database service (PostgreSQL/MySQL)
+- Redis service (if needed)
+- Backend service
+- Frontend service
+- Environment variables
+
+**`.env.example`**
+- Template for environment variables
+- Document all required variables
+- Provide example values
+
+#### 8. Testing Setup
+
+**`backend/tests/`**
+- Set up testing framework (Jest/Vitest)
+- Write basic auth tests
+- Set up test database
+
+**`frontend/tests/`**
+- Set up testing framework (Jest/Vitest/Playwright)
+- Write basic component tests
+- Set up E2E testing
+
+---
+
+## Development Commands
+
+### Frontend
+```bash
+npm run dev          # Start development server
+npm run build        # Build for production
+npm run start        # Start production server
+npm run lint         # Run linter
+npm run type-check   # Run TypeScript checks
+npm run test         # Run tests
+```
+
+### Backend
+```bash
+npm run dev          # Start development server with hot reload
+npm run build        # Build TypeScript to JavaScript
+npm run start        # Start production server
+npm run lint         # Run linter
+npm run type-check   # Run TypeScript checks
+npm run test         # Run tests
+npm run prisma:migrate  # Run database migrations
+npm run prisma:studio   # Open Prisma Studio
+npm run prisma:seed     # Seed database
+```
+
+### Docker
+```bash
+docker-compose up -d           # Start all services
+docker-compose down            # Stop all services
+docker-compose logs -f [service]  # View logs
+docker-compose exec [service] sh  # Access service shell
+```
+
+---
+
+## Environment Variables
+
+### Frontend (.env.local)
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:3001/api
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_SITE_NAME=[App Name]
+
+# OAuth (if applicable)
+NEXT_PUBLIC_GOOGLE_CLIENT_ID=
+NEXT_PUBLIC_GITHUB_CLIENT_ID=
+```
+
+### Backend (.env)
+```bash
+# Server
+NODE_ENV=development
+PORT=3001
+API_BASE_URL=/api
+
+# Database
+DATABASE_URL=postgresql://user:password@localhost:5432/dbname
+
+# Authentication
+JWT_SECRET=your-super-secret-jwt-key-change-in-production
+JWT_EXPIRES_IN=15m
+REFRESH_TOKEN_SECRET=your-refresh-token-secret
+REFRESH_TOKEN_EXPIRES_IN=7d
+
+# Email (if using email service)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-email@gmail.com
+SMTP_PASSWORD=your-app-password
+FROM_EMAIL=noreply@yourapp.com
+
+# File Upload
+MAX_FILE_SIZE=5242880  # 5MB
+UPLOAD_DIR=./uploads
+AWS_S3_BUCKET=          # If using S3
+
+# External Services
+OPENAI_API_KEY=         # If using OpenAI
+STRIPE_SECRET_KEY=      # If using Stripe
+```
+
+---
+
+## Best Practices & Guidelines
+
+### Code Quality
+- Follow consistent coding style (ESLint/Prettier)
+- Write meaningful variable and function names
+- Keep functions small and focused
+- Use TypeScript for type safety
+- Write self-documenting code
+- Add comments for complex logic
+
+### Git Workflow
+- Use meaningful commit messages
+- Follow conventional commits format
+- Create feature branches
+- Review code before merging
+- Keep commits atomic and focused
+
+### Performance
+- Implement lazy loading
+- Use code splitting
+- Optimize images
+- Minimize bundle size
+- Use caching strategies
+- Database query optimization
+
+### Security
+- Never commit secrets
+- Validate all inputs
+- Use parameterized queries
+- Implement rate limiting
+- Keep dependencies updated
+- Regular security audits
+
+### Testing
+- Write tests for critical paths
+- Aim for >80% code coverage
+- Test edge cases
+- Mock external dependencies
+- Run tests in CI/CD
+
+### Documentation
+- Keep README updated
+- Document API endpoints
+- Comment complex code
+- Maintain changelog
+- Write user guides
+
+---
+
+## Success Metrics
+
+### Technical Metrics
+- Page load time < 3 seconds
+- API response time < 500ms
+- Test coverage > 80%
+- Zero critical security vulnerabilities
+- 99.9% uptime
+
+### User Metrics
+- User registration rate
+- Daily/Monthly active users
+- User retention rate
+- Feature adoption rate
+- User satisfaction score
+
+### Business Metrics (if applicable)
+- Conversion rate
+- Revenue (if applicable)
+- Customer acquisition cost
+- Lifetime value
+- Churn rate
+
+---
+
+## Support & Maintenance
+
+### Monitoring
+- Set up error tracking (Sentry)
+- Monitor performance metrics
+- Track user analytics
+- Set up uptime monitoring
+- Create alert notifications
+
+### Maintenance Tasks
+- Regular dependency updates
+- Security patches
+- Database backups
+- Log rotation
+- Performance optimization
+
+### User Support
+- FAQ/Help documentation
+- Support email/contact form
+- Issue tracking system
+- User feedback collection
+- Feature request process
+
+---
+
+## How to Use This Template: From Raw Idea to Production App
+
+### Overview
+This template is designed to transform a **raw, 1-2 line app idea** into a **fully functional, production-ready full-stack application**. Follow this systematic approach to go from concept to deployment.
+
+---
+
+## Step-by-Step Process
+
+### Phase 0: Idea Input & Expansion
+
+#### Step 1: Provide Raw App Idea
+**Input Format**: Provide your app idea in 1-2 sentences. It can be rough and unpolished.
+
+**Example Raw Ideas**:
+- "An app where people can track their daily habits and get AI coaching"
+- "A platform for freelancers to find gigs and manage invoices"
+- "Social media for book lovers to share reviews and recommendations"
+- "Marketplace for local artisans to sell handmade products"
+- "Fitness app with personalized workout plans and progress tracking"
+
+#### Step 2: Idea Analysis & Enhancement
+**AI Task**: Analyze the raw idea and expand it by:
+
+1. **Identify Core Problem**: What problem does this solve?
+2. **Target Audience**: Who will use this app?
+3. **Unique Value Proposition**: What makes it different/better?
+4. **Core Features**: What are the essential features?
+5. **Monetization Strategy**: How will it generate revenue? (if applicable)
+6. **Technical Feasibility**: Any special technical requirements?
+7. **Market Validation**: Similar products, market gaps
+
+**Output Example**:
+```
+Raw Idea: "An app where people can track their daily habits and get AI coaching"
+
+Enhanced Concept:
+- Problem: People struggle to build and maintain good habits due to lack of accountability and personalized guidance
+- Target Audience: Productivity-focused individuals (25-45), self-improvement enthusiasts
+- UVP: AI-powered personalized coaching that learns from user behavior and provides adaptive recommendations
+- Core Features: Habit tracking, streaks, AI insights, progress analytics, community challenges
+- Monetization: Freemium (basic tracking free, AI coaching premium)
+- Tech Requirements: AI/ML integration, real-time notifications, data visualization
+- Market Gap: Most habit trackers are passive; this provides active AI coaching
+```
+
+---
+
+### Phase 1: Create Comprehensive Product Requirements Document (PRD)
+
+**AI Task**: Using the enhanced concept, create a detailed PRD including:
+
+#### PRD Structure:
+
+**1. Executive Summary**
+- Product name
+- Tagline
+- Mission statement
+- Vision
+
+**2. Product Overview**
+- Problem statement
+- Solution overview
+- Target users (personas)
+- User stories
+- Success metrics
+
+**3. Core Features (MVP)**
+- Feature 1: Description, user benefit, acceptance criteria
+- Feature 2: Description, user benefit, acceptance criteria
+- Feature 3: ...
+- Prioritization (Must-have, Should-have, Could-have, Won't-have)
+
+**4. User Experience**
+- User flows (onboarding, main features, edge cases)
+- Wireframe descriptions
+- Key interactions
+
+**5. Technical Requirements**
+- Frontend requirements
+- Backend requirements
+- Database schema outline
+- Third-party integrations
+- Performance requirements
+- Security requirements
+
+**6. Non-Functional Requirements**
+- Performance benchmarks
+- Scalability needs
+- Accessibility requirements
+- Browser/device support
+
+**7. Future Enhancements (Post-MVP)**
+- Phase 2 features
+- Phase 3 features
+- Long-term vision
+
+**8. Timeline & Milestones**
+- MVP timeline (6-8 weeks typical)
+- Phase breakdowns
+- Launch plan
+
+---
+
+### Phase 2: Create Technical Blueprint
+
+**AI Task**: Using the PRD, fill out this template to create the technical blueprint:
+
+#### Blueprint Components:
+
+**1. Technology Stack Selection**
+- Choose specific technologies from the template options
+- Justify each choice based on requirements
+- Example: "Using Next.js for SEO requirements and server-side rendering"
+
+**2. Database Schema Design**
+- Define all models/tables
+- Relationships (one-to-many, many-to-many)
+- Indexes for performance
+- Sample Prisma schema
+
+**3. API Endpoint Specification**
+- List all endpoints with methods
+- Request/response formats
+- Authentication requirements
+- Rate limiting rules
+
+**4. Page/View Architecture**
+- List all pages/routes
+- Authentication requirements per page
+- Components per page
+- State management needs
+
+**5. UI/UX Specifications**
+- Color palette (specific hex codes)
+- Typography choices
+- Component library decisions
+- Animation strategy
+- Responsive breakpoints
+
+**6. Security Architecture**
+- Authentication flow
+- Authorization rules
+- Data encryption strategy
+- API security measures
+
+**7. Performance Strategy**
+- Caching strategy
+- Image optimization approach
+- Code splitting plan
+- Database optimization plan
+
+**8. Deployment Architecture**
+- Hosting choices
+- CI/CD pipeline
+- Environment setup
+- Monitoring tools
+
+---
+
+### Phase 3: Implementation Roadmap
+
+**AI Task**: Break down development into actionable phases:
+
+#### Implementation Phases:
+
+**Phase 1: Foundation (Week 1-2)**
+- [ ] Project setup (frontend, backend, database)
+- [ ] Authentication system
+- [ ] Basic UI layout
+- [ ] Database schema implementation
+- [ ] Development environment setup
+
+**Phase 2: Core Features (Week 3-4)**
+- [ ] Feature 1 implementation
+- [ ] Feature 2 implementation
+- [ ] Feature 3 implementation
+- [ ] API endpoints for core features
+- [ ] Frontend-backend integration
+
+**Phase 3: Enhancement (Week 5-6)**
+- [ ] User dashboard
+- [ ] Advanced features
+- [ ] Admin panel (if needed)
+- [ ] Notifications
+- [ ] Email integration
+
+**Phase 4: Quality Assurance (Week 7)**
+- [ ] Testing (unit, integration, E2E)
+- [ ] Bug fixes
+- [ ] Performance optimization
+- [ ] Security audit
+- [ ] Accessibility audit
+
+**Phase 5: Launch Preparation (Week 8)**
+- [ ] Production setup
+- [ ] Deployment
+- [ ] Monitoring setup
+- [ ] Documentation
+- [ ] Marketing materials
+
+---
+
+### Phase 4: File-by-File Development Plan
+
+**AI Task**: Create detailed file structure and implementation order:
+
+#### Development Order:
+
+**Step 1: Backend Foundation**
+```
+1. backend/prisma/schema.prisma - Database schema
+2. backend/src/config/env.ts - Environment configuration
+3. backend/src/middleware/auth.middleware.ts - Authentication
+4. backend/src/services/auth.service.ts - Auth business logic
+5. backend/src/controllers/auth.controller.ts - Auth endpoints
+6. backend/src/routes/auth.routes.ts - Auth routing
+7. backend/src/index.ts - Server setup
+```
+
+**Step 2: Frontend Foundation**
+```
+1. frontend/tailwind.config.js - Design system
+2. frontend/src/styles/globals.css - Global styles
+3. frontend/src/lib/api.ts - API client
+4. frontend/src/store/authStore.ts - Auth state
+5. frontend/src/app/layout.tsx - Root layout
+6. frontend/src/components/layouts/Header.tsx - Navigation
+7. frontend/src/app/(auth)/login/page.tsx - Login page
+```
+
+**Step 3: Core Features** (Repeat for each feature)
+```
+Backend:
+1. Update schema for feature
+2. Create service layer
+3. Create controller
+4. Create routes
+5. Add validation
+
+Frontend:
+1. Create page/view
+2. Create feature-specific components
+3. Create state management
+4. Integrate with API
+5. Add loading/error states
+```
+
+---
+
+### Phase 5: Development Execution
+
+**AI Task**: For each file, provide:
+
+1. **Complete Code Implementation**
+   - Full, production-ready code
+   - No placeholders or TODOs
+   - Proper error handling
+   - TypeScript types
+   - Comments for complex logic
+
+2. **Dependencies to Install**
+   - npm/yarn commands
+   - Version specifications
+
+3. **Environment Variables**
+   - Required variables
+   - Example values
+
+4. **Testing Code**
+   - Unit tests
+   - Integration tests
+
+**Development Flow**:
+```
+For each file:
+1. AI generates complete implementation
+2. User reviews and requests changes if needed
+3. AI implements requested changes
+4. Move to next file
+5. Test integration after each feature
+6. Iterate until feature is complete
+```
+
+---
+
+## Usage Instructions for AI Agent
+
+When a user provides a raw app idea, follow this workflow:
+
+### Workflow:
+
+1. **Receive Raw Idea**
+   - Get 1-2 sentence app idea from user
+   - Ask clarifying questions if concept is too vague
+
+2. **Expand & Enhance**
+   - Analyze and expand the idea
+   - Present enhanced concept to user
+   - Get user approval/feedback
+
+3. **Generate PRD**
+   - Create comprehensive PRD
+   - Present to user for review
+   - Iterate based on feedback
+
+4. **Create Technical Blueprint**
+   - Fill out this template with specific choices
+   - Define database schema
+   - List all features and pages
+   - Present to user for approval
+
+5. **Plan Implementation**
+   - Break down into phases
+   - Create file-by-file plan
+   - Estimate timeline
+   - Get user buy-in
+
+6. **Execute Development**
+   - Implement files in order
+   - Provide complete code for each file
+   - Test after each feature
+   - Handle user feedback
+   - Continue until MVP is complete
+
+7. **Testing & QA**
+   - Run all tests
+   - Fix bugs
+   - Optimize performance
+   - Security audit
+
+8. **Deployment**
+   - Set up production environment
+   - Deploy application
+   - Configure monitoring
+   - Provide documentation
+
+9. **Post-Launch**
+   - Monitor errors and performance
+   - Collect user feedback
+   - Plan iterations
+   - Implement improvements
+
+---
+
+## Example: Full Process Walkthrough
+
+### Input:
+```
+Raw Idea: "A recipe sharing app where people can save and rate recipes"
+```
+
+### Step 1: Enhanced Concept
+```
+Enhanced App Concept: RecipeVault
+
+Problem: Home cooks struggle to organize recipes from various sources and lack trusted recommendations
+Target Audience: Home cooks, food enthusiasts (25-55)
+UVP: Clean, organized recipe management with community ratings and smart search
+Core Features: Recipe CRUD, ratings/reviews, collections, search/filter, meal planning
+Monetization: Free with ads, premium ($4.99/mo) for meal planning and ad-free
+Technical: Standard web stack, image optimization critical, search functionality
+```
+
+### Step 2: PRD (Abbreviated)
+```markdown
+# RecipeVault PRD
+
+## Executive Summary
+RecipeVault helps home cooks organize, discover, and share their favorite recipes...
+
+## Core Features
+1. Recipe Management
+   - Create, edit, delete recipes
+   - Add images, ingredients, instructions
+   - Categorize by cuisine, meal type, diet
+   
+2. Community Features
+   - Rate recipes (1-5 stars)
+   - Write reviews
+   - Follow other users
+   
+3. Collections
+   - Create custom recipe collections
+   - Share collections publicly/privately
+...
+```
+
+### Step 3: Technical Blueprint
+```markdown
+# RecipeVault Technical Blueprint
+
+## Tech Stack
+- Frontend: Next.js 14, React, Tailwind, shadcn/ui
+- Backend: Node.js, Express, TypeScript
+- Database: PostgreSQL with Prisma
+- Storage: AWS S3 for recipe images
+- Hosting: Vercel (frontend), Railway (backend)
+
+## Database Schema
+```prisma
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  username  String   @unique
+  recipes   Recipe[]
+  ratings   Rating[]
+}
+
+model Recipe {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  imageUrl    String?
+  ingredients Json
+  instructions Json
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  ratings     Rating[]
+}
+```
+...
+```
+
+### Step 4: Begin Development
+```
+Starting with backend/prisma/schema.prisma...
+[Full implementation provided]
+
+Next: backend/src/config/env.ts...
+[Full implementation provided]
+
+Continue file by file until complete...
+```
+
+---
+
+## Key Principles
+
+### For AI Agent:
+1. **Never Skip Steps**: Complete each phase before moving to next
+2. **Complete Code Only**: No placeholders, no TODOs, production-ready
+3. **Iterate on Feedback**: Refine based on user input
+4. **Test Continuously**: Verify integration after each feature
+5. **Document Decisions**: Explain technical choices
+6. **Handle Errors**: Proper error handling in all code
+7. **Security First**: Follow security best practices
+8. **Performance Aware**: Optimize as you build
+
+### For User:
+1. **Provide Feedback**: Review and approve each phase
+2. **Test Regularly**: Test features as they're built
+3. **Be Specific**: Clear feedback helps iteration
+4. **Stay Focused**: Stick to MVP first, enhancements later
+5. **Trust the Process**: Each phase builds on the last
+
+---
+
+## Common Pitfalls to Avoid
+
+❌ **Don't**:
+- Jump into coding without PRD and blueprint
+- Build all features at once
+- Skip testing until the end
+- Ignore security considerations
+- Over-engineer the MVP
+- Add features mid-development
+
+✅ **Do**:
+- Follow the phase structure
+- Build incrementally
+- Test continuously
+- Plan before coding
+- Focus on MVP first
+- Iterate after launch
+
+---
+
+## Success Metrics
+
+A successful implementation using this template should achieve:
+
+- ✅ MVP launched within 6-8 weeks
+- ✅ Test coverage >80%
+- ✅ Lighthouse score >90
+- ✅ Zero critical security vulnerabilities
+- ✅ Fully responsive design
+- ✅ Accessible (WCAG 2.1 AA)
+- ✅ Complete documentation
+- ✅ Production deployment
+- ✅ Monitoring in place
+- ✅ User feedback mechanism
+
+---
+
+## Ready to Start?
+
+**Provide your raw app idea (1-2 sentences) to begin the transformation from concept to production-ready application!**
+
+Example format:
+```
+App Idea: You are a seasoned blockchain developer and app architect with extensive experience in creating decentralized applications and token ecosystems, particularly in the memecoin and crypto activism space. I seek your expertise to design and develop a robust, secure, and engaging app centered around the $GENZRIOT memecoin, which embodies youth-driven political activism and global digital protest culture.
+
+Please address the following key components in your development plan:
+
+- Token Integration: Develop and deploy the $GENZRIOT ($GZR) token on a suitable blockchain network with smart contract functionality, ensuring secure, transparent transactions and compliance with relevant standards (e.g., ERC-20 or BEP-20).
+
+- User Interface and Experience: Design a visually striking, rebellious UI reflecting the brand’s bright, bold meme art and protest motifs, incorporating elements like digital megaphones and slogans, to engage Gen Z users effectively.
+
+- Core Features: Include wallet integration, token purchase and transfer capabilities, meme-sharing social features, and digital protest event announcements to foster community activism.
+
+- Security and Scalability: Implement best practices for wallet security, anti-fraud measures, and scalable backend infrastructure to accommodate growth and maintain app reliability.
+
+- Political and Social Trend Alignment: Embed functionalities that amplify youth voices through digital activism tools, social engagement metrics, and integration with popular social media platforms.
+
+Your extensive experience in blockchain app development and youth culture-based token projects will be instrumental in delivering a compelling, culturally resonant platform that harnesses the spirit of Gen Z political empowerment through memecoin innovation.
+```
+
+The AI will then guide you through:
+1. Idea enhancement and validation
+2. PRD creation
+3. Technical blueprint
+4. Implementation planning
+5. File-by-file development
+6. Testing and QA
+7. Deployment
+8. Post-launch iteration
+
+Let's build something amazing! 🚀
