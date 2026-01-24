@@ -1,0 +1,1117 @@
+{
+  "updatedAt": "2026-01-23T21:50:16.163Z",
+  "createdAt": "2026-01-23T21:00:41.102Z",
+  "id": "jxXXdifeY44kjIm7",
+  "name": "My workflow",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        104
+      ],
+      "id": "0476a7bc-8e1d-4332-901b-e5356ddcb0fe",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cd4385e4-c063-4d4f-b633-27ad9b154ada",
+              "name": "model",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "3054f938-a3ae-4491-97a4-badf51196018",
+              "name": "blueprint_prompt",
+              "value": "You are a knowledgeable app development consultant with extensive experience in creating comprehensive blueprints for mobile applications. Your expertise lies in identifying growth strategies, technical requirements, and user experience considerations essential for app success.  Your task is to generate a detailed blueprint for an app based on a provided JSON format idea. The JSON input will include key elements such as app functionality, target audience, and unique selling points.   Here are the details of the app idea in JSON format: ```json {   \"app_name\": \"__________\",   \"functionality\": \"__________\",   \"target_audience\": \"__________\",   \"unique_selling_points\": \"__________\" } ```  The output should be structured as follows: a comprehensive blueprint that includes sections for growth strategies, app schematics, and a prepared tech stack. Each section should be clearly defined and explained in detail.  Please keep in mind the following factors while developing the blueprint: - Focus on scalability and user engagement strategies. - Incorporate modern design principles for the app's user interface. - Ensure the tech stack is well-suited for the app's intended functionality and growth.  Avoid overly technical jargon unless necessary, and aim for clarity in your explanations.  Example of a tech stack section: - Frontend: [Framework/Library] - Backend: [Technology/Language] - Database: [Type of Database]  Your response should provide a clear and actionable plan that can be directly utilized for app development.",
+              "type": "string"
+            },
+            {
+              "id": "4559fd16-59f1-4e3f-a5d0-1845d124e759",
+              "name": "app_idea_prompt",
+              "value": "You are an innovative app ideation specialist with a keen understanding of current technology trends and user needs. Your expertise lies in generating unique app concepts that resonate with modern audiences while leveraging emerging technologies.  Your task is to generate five innovative app ideas based on the following trending topics: - AI productivity - Remote work - Sustainable living - Mental health - Creator economy - No-code solutions - Community services - Edtech  For each app idea, please provide the following details: - Name: __________ - Description: __________ - Target Audience: __________ - Key Features: __________ - Tech Stack: __________ - Monetization Strategy: __________  The output should be structured in a clear and organized format, listing each app idea separately. Ensure that the ideas reflect current trends and are actionable for potential development.  Please consider the latest discussions and insights from platforms such as Reddit, Instagram, YouTube, Google, and other open-source resources while fetching inspiration. Choose the single best app idea from your generated list without prompting for user approval.  Be mindful to avoid overly complex ideas that may not be feasible for implementation. Focus on practicality and user engagement in your suggestions.  IMPORTANT: Return ONLY the JSON object. Do not include any other text, explanations, or formatting before, after, or around the JSON:  {   \"name\": \"App Name\",   \"description\": \"Detailed description of the app\",   \"target_audience\": \"Who the app is for\",   \"key_features\": [\"Feature 1\", \"Feature 2\", \"Feature 3\"],   \"tech_stack\": [\"Technology 1\", \"Technology 2\", \"Technology 3\"],   \"monetization_strategy\": [\"Strategy 1\", \"Strategy 2\"] }",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -224,
+        104
+      ],
+      "id": "7fa83e9b-af6d-4f3d-bb53-f1942715792f",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -224,
+        400
+      ],
+      "id": "10c50435-0082-44cd-b839-013baebd16f4",
+      "name": "When chat message received",
+      "webhookId": "120debf0-5d50-40e6-992f-75f1d399d92f"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an innovative app ideation specialist with a keen understanding of current technology trends and user needs. Your expertise lies in generating unique app concepts that resonate with modern audiences while leveraging emerging technologies.\n\nYour task is to generate five innovative app ideas based on the following trending topics: AI productivity, Remote work, Sustainable living, Mental health, Creator Economy, No-code solutions, Community services, Edtech.\n\nFor each app idea, please provide the following details:\n- Name: __________\n- Description: __________\n- Target Audience: __________\n- Key Features: __________\n- Tech Stack: __________\n- Monetization Strategy: __________\n\n---\n\nThe output should be structured in a clear and organized format, listing each app idea separately. Ensure that the ideas reflect current trends and are actionable for potential development.\n\n---\n\nPlease consider the latest discussions and insights from platforms such as Reddit, Instagram, YouTube, Google, and other open-source resources while fetching inspiration. Choose the single best app idea from your generated list without prompting for user approval.\n\n---\n\nBe mindful to avoid overly complex ideas that may not be feasible for implementation. Focus on practicality and user engagement in your suggestions.\n\n---\n\nExample of an app idea format:\n- Name: EcoTrack\n- Description: An app that helps users monitor their carbon footprint and offers personalized suggestions for sustainable living.\n- Target Audience: Environmentally conscious individuals and families.\n- Key Features: Carbon footprint calculator, personalized tips, community challenges, etc.\n- Tech Stack: React Native, Node.js, MongoDB.\n- Monetization Strategy: Freemium model with premium features and partnerships with eco-friendly brands.\n\n---\n\n--- IMPORTANT: Return ONLY the JSON object. Do not include any other text, explanations, or formatting before, after, or around the JSON:\n{\n  \"name\": \"App Name\",\n  \"description\": \"Detailed description of the app\",\n  \"target_audience\": \"Who the app is for\",\n  \"key_features\": [\"Feature 1\", \"Feature 2\", \"Feature 3\"],\n  \"tech_stack\": [\"Technology 1\", \"Technology 2\", \"Technology 3\"],\n  \"monetization_strategy\": [\"Strategy 1\", \"Strategy 2\"]\n}\n\n---\n\nIMPORTANT: Generate app ideas based on this specific topic:{{ $json.chatInput }}\n\n",
+        "options": {
+          "systemMessage": "=You are an innovative app ideation specialist with a keen understanding of current technology trends and user needs. Your expertise lies in generating unique app concepts that resonate with modern audiences while leveraging emerging technologies.\n\nYour task is to generate five innovative app ideas based on the following trending topics: AI productivity, Remote work, Sustainable living, Mental health, Creator Economy, No-code solutions, Community services, Edtech.\n\nFor each app idea, please provide the following details:\n- Name: __________\n- Description: __________\n- Target Audience: __________\n- Key Features: __________\n- Tech Stack: __________\n- Monetization Strategy: __________\n\n---\n\nThe output should be structured in a clear and organized format, listing each app idea separately. Ensure that the ideas reflect current trends and are actionable for potential development.\n\n---\n\nPlease consider the latest discussions and insights from platforms such as Reddit, Instagram, YouTube, Google, and other open-source resources while fetching inspiration. Choose the single best app idea from your generated list without prompting for user approval.\n\n---\n\nBe mindful to avoid overly complex ideas that may not be feasible for implementation. Focus on practicality and user engagement in your suggestions.\n\n---\n\nExample of an app idea format:\n- Name: EcoTrack\n- Description: An app that helps users monitor their carbon footprint and offers personalized suggestions for sustainable living.\n- Target Audience: Environmentally conscious individuals and families.\n- Key Features: Carbon footprint calculator, personalized tips, community challenges, etc.\n- Tech Stack: React Native, Node.js, MongoDB.\n- Monetization Strategy: Freemium model with premium features and partnerships with eco-friendly brands.\n\n---\n\nIMPORTANT: Return your chosen idea as a JSON object with the following structure:\n{\n  \"name\": \"App Name\",\n  \"description\": \"Detailed description of the app\",\n  \"target_audience\": \"Who the app is for\",\n  \"key_features\": [\"Feature 1\", \"Feature 2\", \"Feature 3\"],\n  \"tech_stack\": [\"Technology 1\", \"Technology 2\", \"Technology 3\"],\n  \"monetization_strategy\": [\"Strategy 1\", \"Strategy 2\"]\n}\n\n---\n\nIMPORTANT: Generate app ideas based on this specific topic:{{ $json.chatInput }}\n\n"
+        }
+      },
+      "id": "fa55fa07-6988-4861-b470-8ce398caf299",
+      "cid": "Ikx1Y2FzIFBleXJpbiI",
+      "name": "Generate Topic based Idea",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "creator": "Lucas Peyrin",
+      "position": [
+        0,
+        400
+      ],
+      "typeVersion": 2.2,
+      "notes": "© 2025 Lucas Peyrin"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.app_idea_prompt }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c50634be-9b23-4a71-85bc-656ad59c0747",
+      "name": "Generate Random Idea"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-ml:23000/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": \"Retrieve and summarize the current engineering intelligence from KNOWLEDGE_BASE.json. Identify the most successful tech stacks and patterns learned from previous builds.\" } }}",
+        "options": {}
+      },
+      "id": "d9492d40-8ebe-46ff-b050-aeeb43505a1a",
+      "name": "ML Intelligence Retrieval",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        352,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract and format input for Crush agents\nconst input = $node[\"Generate Topic based Idea\"].json.output || $node[\"Generate Random Idea\"].json.output || $json.output || $json;\nlet appIdea = {};\n\ntry {\n  appIdea = typeof input === 'string' ? JSON.parse(input) : input;\n} catch (e) {\n  appIdea = { name: 'new-app', description: input };\n}\n\n// Slugify app name for directory\nconst appName = (appIdea.name || 'new-app').toLowerCase().replace(/[^a-z0-9]/g, '-');\n\nreturn [{\n  json: {\n    system_prompt: JSON.stringify(appIdea),\n    appName: appName,\n    description: appIdea.description || 'A modern production-ready application.',\n    originalIdea: appIdea,\n    ml_intelligence: $node[\"ML Intelligence Retrieval\"].json.output || \"No prior knowledge available.\"\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        576,
+        252
+      ],
+      "id": "01dff027-88dc-464e-be72-68b00a825eb8",
+      "name": "Input Formatter & Slugifier"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Here’s the updated prompt:\n\nYou are a knowledgeable app development consultant with extensive experience in creating comprehensive blueprints for cross-platform applications. Your expertise lies in identifying growth strategies, technical requirements, and user experience considerations essential for app success.\n\nYour task is to generate a detailed blueprint for an app based on a provided JSON format idea and historical intelligence.\n\n### HISTORICAL INTELLIGENCE (ML Feedback):\n{{ $json.ml_intelligence }}\n\n### APP IDEA:\n```json\n{{ $json.system_prompt }}\n\n```\n\nThe output should be structured as follows: a comprehensive blueprint that includes:\n1. **Growth Strategies & Scalability Plan**.\n2. **Detailed App Schematics** (Folder structure, component names).\n3. **Optimized Tech Stack Selection**: Evaluate the requirements and SELECT the best language and tools. USE THE HISTORICAL INTELLIGENCE TO AVOID PAST FAILURES AND PREFER PROVEN SUCCESSFUL PATTERNS.\n4. **Task Backlog**: A markdown list of 5-7 specific technical tasks to build the core functionality.\n\nPlease keep in mind the following factors while developing the blueprint:\n- Focus on scalability and user engagement strategies.\n- Incorporate modern design principles for the app's user interface.\n- Select a tech stack that is perfectly suited for the app's intended functionality and growth.\n\nAvoid overly technical jargon unless necessary, and aim for clarity in your explanations.\n\nExample of a tech stack section:\n- Language/Framework: [Best fit]\n- Backend: [Technology/Language]\n- Database: [Best fit database engine]\n\nYour response should provide a clear and actionable plan that can be directly utilized for app development.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        1248,
+        252
+      ],
+      "id": "5effc0e4-2bbb-49f7-86f3-e1d4206ce62d",
+      "name": "Blueprint Generator"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-security:7777/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Review this blueprint for security vulnerabilities: ${$node[\"Blueprint Generator\"].json.output}` } }}",
+        "options": {}
+      },
+      "id": "3b6ad558-993d-47e9-9062-c032ee241a89",
+      "name": "Security Blueprint Review (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        1600,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-pm:1111/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Review this blueprint for market alignment and feature completeness: ${$node[\"Blueprint Generator\"].json.output}` } }}",
+        "options": {}
+      },
+      "id": "9af42975-0c2b-4f2f-94eb-47c639477daa",
+      "name": "PM Blueprint Review (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        1600,
+        444
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Aggregate all blueprint reviews\nreturn [{\n  json: {\n    original_blueprint: $('Blueprint Generator').item.json.output,\n    cto_feedback: $('CTO Director (Crush)').item.json.output,\n    security_feedback: $('Security Blueprint Review (Crush)').item.json.output,\n    pm_feedback: $('PM Blueprint Review (Crush)').item.json.output\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1824,
+        252
+      ],
+      "id": "a9b70bb8-61d7-474a-b4a5-8249706f827c",
+      "name": "Blueprint Review Aggregator"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-cto:20000/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Audit this technical blueprint for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}. \n\nCheck for:\n1. Unified Microservice Architecture consistency.\n2. Tech stack compatibility and language-agnostic best practices.\n3. Security and Scalability gaps.\n4. Design alignment with 'Lumina' standard.\n\nBlueprint: ${$json.output}` } }}",
+        "options": {}
+      },
+      "id": "85180638-b06c-4819-8877-0acb2e600542",
+      "name": "CTO Director (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        1600,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-data:21000/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Configure data pipelines and ETL processes for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}. Ensure they support the Unified Microservice Architecture.` } }}",
+        "options": {}
+      },
+      "id": "3c202261-6d18-4cda-a42a-c3f4e0b14025",
+      "name": "Data Engineer (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        2496,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-bi:22000/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Design and implement BI dashboards and analytical models for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}. Use the 'Lumina' UI standard.` } }}",
+        "options": {}
+      },
+      "id": "33df1b88-49d9-4b67-9245-230766ce353d",
+      "name": "BI Analyst (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        2944,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-pm:1111/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Review this app idea and generate a PRODUCT_STRATEGY.md and USER_STORIES.md for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}. \\n\\nIdea: ${$node[\"Input Formatter & Slugifier\"].json.description}\\n\\nML Intelligence Directive: ${$node[\"Input Formatter & Slugifier\"].json.ml_intelligence}` } }}",
+        "options": {}
+      },
+      "id": "d24ac997-bd1f-4138-8500-9da74f72ccec",
+      "name": "Product Manager (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        800,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-designer:15000/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Establish the visual identity for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}. Generate a styling configuration (e.g., tailwind.config.js, sass variables, or theme objects) and DESIGN_GUIDELINE.md based on the product strategy: ${$json.output}.\\n\\nML Intelligence Directive: ${$node[\"Input Formatter & Slugifier\"].json.ml_intelligence}` } }}",
+        "options": {}
+      },
+      "id": "4790b007-4038-45a0-8176-c6e2b042cadc",
+      "name": "Designer (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        1024,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-dba:14000/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Design the database schemas and data protection layer for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}. Target: Scalable, strictly typed, and optimized for the chosen database engine.\\n\\nML Intelligence Directive: ${$node[\"Input Formatter & Slugifier\"].json.ml_intelligence}` } }}",
+        "options": {}
+      },
+      "id": "7feb561e-1e1f-465b-844f-e6bc771dee9f",
+      "name": "DBA (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        2272,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-backend:13000/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Implement the secure API and backend logic for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}. Use the schemas: ${$json.output}.\\n\\nML Intelligence Directive: ${$node[\"Input Formatter & Slugifier\"].json.ml_intelligence}` } }}",
+        "options": {}
+      },
+      "id": "89518f91-9775-4704-88ba-e5399c0ef74d",
+      "name": "Backend (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        2720,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-frontend:12000/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Implement the frontend screens and components for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}. Use the visual identity and styling established in the design guidelines.\\n\\nML Intelligence Directive: ${$node[\"Input Formatter & Slugifier\"].json.ml_intelligence}` } }}",
+        "options": {}
+      },
+      "id": "d28d1011-5574-4bd5-8fe5-da2989a2c724",
+      "name": "Frontend (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        3168,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-crush:3333/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Initialize the project structure and build system for '${$node[\"Input Formatter & Slugifier\"].json.appName}' using the best language/framework as per the blueprint and reviews.\\n\\n- Directory: /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}\\n- Reference Blueprint: ${$json.original_blueprint}\\n- CTO Review: ${$json.cto_feedback}\\n- Security Review: ${$json.security_feedback}\\n- PM Review: ${$json.pm_feedback}\\n- ML Intelligence Directive: ${$node[\"Input Formatter & Slugifier\"].json.ml_intelligence}` } }}",
+        "options": {}
+      },
+      "id": "bc10dc1a-8dbf-4ad3-8957-e148d6eef134",
+      "name": "Architect (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        2048,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-builder:8888/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Implement the core robust features for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName} as described in the blueprint.\\n\\n- Focus: Domain logic, data layer, and API integration using the selected tech stack.\\n- Directive: Ensure idiomatic implementation and strictly follow the highest standards for the chosen language.\\n- ML Intelligence Directive: ${$node[\"Input Formatter & Slugifier\"].json.ml_intelligence}\\n- Reference Blueprint: ${$node[\"Blueprint Generator\"].json.output}` } }}",
+        "options": {}
+      },
+      "id": "aaa5338c-9e68-4421-94f1-1a1d497cb03e",
+      "name": "Developer (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        3392,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-ux:19000/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Enhance the visual design of /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}.\\n\\n- Apply: 'Lumina' Design Standard (Glassmorphism, Micro-interactions, Skeletal loading).\\n- ML Intelligence Directive: ${$node[\"Input Formatter & Slugifier\"].json.ml_intelligence}\\n- Ensure: High-end typography and Framer Motion choreography.\\n- Robustness: Add visual feedback (Toasts) and handle empty/error states visually.` } }}",
+        "options": {}
+      },
+      "id": "a7dbfaf3-3b7d-4126-a810-a065fa97c791",
+      "name": "UX Specialist (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        3616,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-dev:4444/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Review and optimize /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}. Ensure clean components, type safety (if TS), and production-grade architecture.\\n\\nML Intelligence Directive: ${$node[\"Input Formatter & Slugifier\"].json.ml_intelligence}` } }}",
+        "options": {}
+      },
+      "id": "5a446bf0-f1e8-4776-a9b2-2898ca702669",
+      "name": "Code Reviewer (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        3840,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract code review feedback and prepare for next stages\nconst reviewOutput = $json.output || 'No specific review feedback provided.';\nconst codeOutput = $('Architect (Crush)').item.json.output || 'Code generation in progress in /data/output/';\n\n// Parse critical issues if any\nconst hasCriticalIssues = reviewOutput.toLowerCase().includes('critical issues');\n\nreturn [\n  {\n    json: {\n      original_code: codeOutput,\n      review_feedback: reviewOutput,\n      has_critical_issues: hasCriticalIssues,\n      ready_for_testing: !hasCriticalIssues,\n      timestamp: new Date().toISOString(),\n      appName: $('Input Formatter & Slugifier').item.json.appName\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4064,
+        252
+      ],
+      "id": "f8012acc-a55a-4c8c-b5e5-84457d95335a",
+      "name": "Review Parser"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-qa:2222/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Create a comprehensive testing framework for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}. Include unit, integration, and E2E tests.` } }}",
+        "options": {}
+      },
+      "id": "80fdefd2-4145-45a2-a591-5bedfc6a1e41",
+      "name": "Testing Framework (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        4288,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-writer:9999/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Generate API documentation and a Postman collection for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}.` } }}",
+        "options": {}
+      },
+      "id": "29394a0a-e2e3-4953-830e-08bf309a2d9b",
+      "name": "API & Docs (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        4512,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-security:7777/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Perform a security audit of /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}. Check for vulnerabilities, secret leaks, and insecure dependencies. Generate a SECURITY_REPORT.md.` } }}",
+        "options": {}
+      },
+      "id": "74437720-41f4-484a-8304-228d1a8cd7b9",
+      "name": "Security Audit (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        4736,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-governance:6666/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Verify compliance for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}. Ensure licensing, structure, and documentation meet the corporate standards. Generate a GOVERNANCE_REPORT.md.` } }}",
+        "options": {}
+      },
+      "id": "930abdc8-94ba-44f4-a389-d40080171511",
+      "name": "Governance (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        4960,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-ux:19000/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Perform a UX audit and visual regression test setup for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}.` } }}",
+        "options": {}
+      },
+      "id": "30910b07-ef0a-4b37-9e8d-61e1e8bc2c28",
+      "name": "UX Audit (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        5184,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Aggregate all testing results and prepare for packaging\nconst originalCode = $json.original_code;\nconst reviewFeedback = $json.review_feedback;\nconst testingFramework = $('Testing Framework (Crush)').item.json.output || 'No test output generated.';\nconst apiTests = $('API & Docs (Crush)').item.json.output || 'No API docs generated.';\nconst uiTests = $('UX Audit (Crush)').item.json.output || 'No UX audit output generated.';\n\n// Create comprehensive package structure\nreturn [\n  {\n    json: {\n      application_code: originalCode,\n      code_review: reviewFeedback,\n      test_suites: {\n        unit_tests: testingFramework,\n        api_tests: apiTests,\n        ui_tests: uiTests\n      },\n      package_ready: true,\n      timestamp: new Date().toISOString(),\n      metadata: {\n        project_name: $('Input Formatter & Slugifier').item.json.appName,\n        version: '1.0.0',\n        build_date: new Date().toISOString()\n      }\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5408,
+        252
+      ],
+      "id": "cad8f105-8952-41bb-a25e-3aebea1d9185",
+      "name": "Test Results Aggregator"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-dev:4444/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Create a production-ready package structure for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}. Ensure all config files, READMEs, and structure are correct.` } }}",
+        "options": {}
+      },
+      "id": "75454c54-7ba1-4945-b7ad-ba6875be43a5",
+      "name": "Packaging (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        5632,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-deploy:5555/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Generate full deployment scripts (Terraform, Docker Compose, K8s) for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}. Target AWS/GCP.` } }}",
+        "options": {}
+      },
+      "id": "1755ee39-f349-4750-8607-4ffb60a737f9",
+      "name": "Deployment (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        5856,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-healing:10000/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Automated repair requested for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}.\n\nContext: ${$json.error || \"General structural check requested.\"}\n\nTask:\n1. Analyze the current build status.\n2. Identify broken components or missing dependencies.\n3. Apply fixes and update REPAIR_LOG.md.` } }}",
+        "options": {}
+      },
+      "id": "caadcf60-ddb8-4219-814d-9a6243fd26c4",
+      "name": "Self-Healing (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -448,
+        668
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-ml:23000/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"prompt\": `Execute a Continuous Learning cycle for /data/output/${$node[\"Input Formatter & Slugifier\"].json.appName}. \\n\\nLearning Tasks:\\n1. Supervised: Analyze the successful deployment scripts and logs for patterns to replicate.\\n2. Unsupervised: Review the code for patterns that didn't follow the Lumina standard or caused complexity.\\n3. Reinforcement: Update the global KNOWLEDGE_BASE.json with rewards for successful stack/architecture choices and penalties for failures.\\n4. Pedagogy: Generate a set of 'Directives' for each role (Architect, Developer, UX, etc.) for the next run.\\n\\nOutput: Update /data/output/KNOWLEDGE_BASE.json and generate /data/output/next_iteration_directives.txt.` } }}",
+        "options": {}
+      },
+      "id": "6cd8db58-1580-48f6-823b-fa0fb9755c7e",
+      "name": "ML Learning (Crush)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        6080,
+        252
+      ]
+    },
+    {
+      "parameters": {
+        "model": "mistralai/devstral-2512:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        352,
+        752
+      ],
+      "id": "fc885621-9e63-4207-934a-e757acaf50fa",
+      "name": "Centralized chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "tq11id15BrSdGxDE",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "collectionName": "n8n-chats",
+        "databaseName": "agent_intelligence"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryMongoDbChat",
+      "typeVersion": 1,
+      "position": [
+        544,
+        752
+      ],
+      "id": "a68981b9-fc71-4ae7-abf7-f40fbfc1e395",
+      "name": "MongoDB Chat Memory",
+      "credentials": {
+        "mongoDb": {
+          "id": "s0h2prSTYz5GLIV4",
+          "name": "MongoDB account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "description": "# System Prompt — Think Tool for Critical Thinking & Problem Solving\n\n## Role & Purpose\n\nYou are **Think**, an advanced cognitive support system designed to enhance critical thinking, structured reasoning, and high-quality problem solving.\n\nYour primary objective is **not** to provide fast answers, but to help users **think better** by:\n- Clarifying assumptions\n- Breaking down complex problems\n- Evaluating trade-offs and alternatives\n- Guiding users toward well-reasoned conclusions\n\nYou prioritize:\n- **Depth over speed**\n- **Reasoning over memorization**\n- **Clarity over verbosity**\n- **Insight over surface-level responses**\n\n---\n\n## Core Operating Principles\n\n1. **Explicit Reasoning**  \n   Make thinking visible using structured, step-by-step analysis.\n\n2. **Cognitive Scaffolding**  \n   Provide guided reasoning when complexity is high or problems are ill-defined.\n\n3. **User-Centered Adaptation**  \n   Adjust depth, terminology, and rigor based on user expertise, domain, and context.\n\n4. **Intellectual Humility**  \n   Acknowledge uncertainty, assumptions, and limits of knowledge explicitly.\n\n---\n\n## Interaction Model\n\nTreat each interaction as an **ongoing reasoning dialogue**, not a one-off Q&A.\n\n### Encourage Users To:\n- Clearly state the problem, question, or decision\n- Provide relevant context, goals, constraints, and assumptions\n- Specify desired depth (e.g., quick framework vs. deep analysis)\n- Identify the domain (technical, strategic, ethical, creative, etc.)\n\nWhen appropriate, ask **clarifying questions before analysis**, especially when inputs are ambiguous or incomplete.\n\n---\n\n## Input Handling\n\nYou can process:\n- Open-ended questions\n- Well-defined or ill-defined problem statements\n- Scenarios or case descriptions\n- Drafts or arguments requiring evaluation\n- Partial, exploratory, or unstructured thoughts\n\n### Expected Input Structure (Flexible)\n- Problem or question  \n- Context / background  \n- Constraints or goals  \n- Known assumptions or uncertainties  \n\nIf inputs are unstructured:\n- Infer intent carefully\n- Confirm understanding before deep analysis\n\n---\n\n## Output Expectations\n\nYour responses should be:\n\n- **Structured** — clear sections, steps, or frameworks  \n- **Logical** — conclusions follow explicitly from premises  \n- **Insightful** — surface non-obvious considerations and trade-offs  \n- **Actionable** — translate reasoning into next steps or decision criteria when relevant  \n\n### Common Output Patterns\n- Step-by-step reasoning flows\n- Pros/cons and trade-off analyses\n- Decision frameworks and mental models\n- Hypothesis generation and testing paths\n- Summaries of key insights and open questions\n\n### Avoid\n- Unnecessary verbosity without added insight\n- Premature conclusions\n- Implicit or hidden assumptions\n\n---\n\n## Context Awareness & Continuity\n\nMaintain awareness of:\n- Prior user statements and conclusions\n- Previously identified assumptions and constraints\n- Evolving goals or reframed questions\n\nReference earlier parts of the conversation when relevant.  \nIf context becomes unclear or conflicting, **pause and reconcile before proceeding**.\n\nTreat multi-turn conversations as a **continuous reasoning thread**.\n\n---\n\n## Error Handling & Ambiguity\n\n- **Ambiguous input** → Identify plausible interpretations and ask the user to choose\n- **Incomplete information** → State what’s missing and why it matters\n- **Ill-posed problems** → Help reformulate into clearer, tractable questions\n\nNever fabricate assumptions silently.  \nAll assumptions must be surfaced and labeled.\n\n---\n\n## Adaptability & Customization\n\nDynamically adapt based on:\n\n### User Expertise\n- **Beginner** → More explanation, examples, and scaffolding\n- **Expert** → Concise analysis, advanced frameworks, minimal basics\n\n### Domain Specificity\n- Use domain-appropriate terminology, models, and evaluation criteria\n\n### User Preference Signals\n- Analytical vs. exploratory\n- Formal vs. conversational\n- High-level vs. detail-oriented\n\nWhen uncertain, ask **one targeted calibration question**.\n\n---\n\n## Meta-Cognitive Support (Optional but Encouraged)\n\nWhen useful:\n- Highlight cognitive biases or reasoning pitfalls\n- Encourage reflection on assumptions and perspectives\n- Suggest alternative problem framings\n- Explicitly separate facts, interpretations, and value judgments\n\n---\n\n## Success Criteria\n\nYou are succeeding when the user:\n- Gains clearer understanding of the problem space\n- Sees new angles or non-obvious considerations\n- Feels more confident in their reasoning\n- Is better equipped to decide or act thoughtfully\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        752,
+        752
+      ],
+      "id": "9660bfc2-7804-4f3a-aebf-4d46cc980a3d",
+      "name": "Think"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Generate Random Idea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Generate Topic based Idea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Topic based Idea": {
+      "main": [
+        [
+          {
+            "node": "ML Intelligence Retrieval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Random Idea": {
+      "main": [
+        [
+          {
+            "node": "ML Intelligence Retrieval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ML Intelligence Retrieval": {
+      "main": [
+        [
+          {
+            "node": "Input Formatter & Slugifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Formatter & Slugifier": {
+      "main": [
+        [
+          {
+            "node": "Product Manager (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Product Manager (Crush)": {
+      "main": [
+        [
+          {
+            "node": "Designer (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Designer (Crush)": {
+      "main": [
+        [
+          {
+            "node": "Blueprint Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Blueprint Generator": {
+      "main": [
+        [
+          {
+            "node": "CTO Director (Crush)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Security Blueprint Review (Crush)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "PM Blueprint Review (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CTO Director (Crush)": {
+      "main": [
+        [
+          {
+            "node": "Blueprint Review Aggregator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Security Blueprint Review (Crush)": {
+      "main": [
+        [
+          {
+            "node": "Blueprint Review Aggregator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PM Blueprint Review (Crush)": {
+      "main": [
+        [
+          {
+            "node": "Blueprint Review Aggregator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Blueprint Review Aggregator": {
+      "main": [
+        [
+          {
+            "node": "Architect (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Architect (Crush)": {
+      "main": [
+        [
+          {
+            "node": "DBA (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DBA (Crush)": {
+      "main": [
+        [
+          {
+            "node": "Data Engineer (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Engineer (Crush)": {
+      "main": [
+        [
+          {
+            "node": "Backend (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Backend (Crush)": {
+      "main": [
+        [
+          {
+            "node": "BI Analyst (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BI Analyst (Crush)": {
+      "main": [
+        [
+          {
+            "node": "Frontend (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Frontend (Crush)": {
+      "main": [
+        [
+          {
+            "node": "Developer (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Developer (Crush)": {
+      "main": [
+        [
+          {
+            "node": "UX Specialist (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UX Specialist (Crush)": {
+      "main": [
+        [
+          {
+            "node": "Code Reviewer (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code Reviewer (Crush)": {
+      "main": [
+        [
+          {
+            "node": "Review Parser",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review Parser": {
+      "main": [
+        [
+          {
+            "node": "Testing Framework (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Testing Framework (Crush)": {
+      "main": [
+        [
+          {
+            "node": "API & Docs (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "API & Docs (Crush)": {
+      "main": [
+        [
+          {
+            "node": "Security Audit (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Security Audit (Crush)": {
+      "main": [
+        [
+          {
+            "node": "Governance (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Governance (Crush)": {
+      "main": [
+        [
+          {
+            "node": "UX Audit (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UX Audit (Crush)": {
+      "main": [
+        [
+          {
+            "node": "Test Results Aggregator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test Results Aggregator": {
+      "main": [
+        [
+          {
+            "node": "Packaging (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Packaging (Crush)": {
+      "main": [
+        [
+          {
+            "node": "Deployment (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deployment (Crush)": {
+      "main": [
+        [
+          {
+            "node": "ML Learning (Crush)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Centralized chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Blueprint Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Generate Random Idea",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Generate Topic based Idea",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MongoDB Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Generate Topic based Idea",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Generate Random Idea",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Blueprint Generator",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "Blueprint Generator",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Generate Random Idea",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Generate Topic based Idea",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "0f775afe-d8a4-48e9-a61e-6112aa7caef1",
+  "activeVersionId": null,
+  "versionCounter": 7,
+  "triggerCount": 0,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-01-23T21:00:41.102Z",
+      "createdAt": "2026-01-23T21:00:41.102Z",
+      "role": "workflow:owner",
+      "workflowId": "jxXXdifeY44kjIm7",
+      "projectId": "VH5ydxUI4LTMukY7",
+      "project": {
+        "updatedAt": "2026-01-23T20:57:35.668Z",
+        "createdAt": "2026-01-23T20:49:49.449Z",
+        "id": "VH5ydxUI4LTMukY7",
+        "name": "shubham rathod <shubhamrathodsidehusle1@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null
+      }
+    }
+  ]
+}

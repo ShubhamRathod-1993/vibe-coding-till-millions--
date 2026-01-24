@@ -1,0 +1,1047 @@
+{
+  "info": {
+    "name": "MCP All Roles Testing",
+    "description": "Comprehensive Postman collection to test all 23 MCP AI roles (including PROMPT_ENGINEER)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00. Setup & Verification",
+      "item": [
+        {
+          "name": "Check Service Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Service is online', function() {",
+                  "  pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test('Has required fields', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData).to.have.property('status');",
+                  "  pm.expect(jsonData).to.have.property('promptsLoaded');",
+                  "  pm.expect(jsonData).to.have.property('availableRoles');",
+                  "});",
+                  "",
+                  "pm.test('All prompts loaded', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.promptsLoaded).to.equal(23);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            }
+          }
+        },
+        {
+          "name": "List All Prompts",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Response contains prompts', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData).to.have.property('count');",
+                  "  pm.expect(jsonData).to.have.property('prompts');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/prompts",
+              "host": ["{{base_url}}"],
+              "path": ["prompts"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "01. Core Roles",
+      "item": [
+        {
+          "name": "ARCHITECT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is success', function() {",
+                  "  pm.expect(pm.response.code).to.equal(200);",
+                  "});",
+                  "",
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('ARCHITECT');",
+                  "});",
+                  "",
+                  "pm.test('Has output', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData).to.have.property('output');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Provide a brief overview of microservices architecture best practices\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=ARCHITECT",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "ARCHITECT"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "BACKEND_ENGINEER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('BACKEND_ENGINEER');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"How do you implement database connection pooling in Node.js?\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=BACKEND_ENGINEER",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "BACKEND_ENGINEER"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DEVELOPER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('DEVELOPER');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Write a simple React component for a button\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=DEVELOPER",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "DEVELOPER"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FRONTEND_ENGINEER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('FRONTEND_ENGINEER');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"What are best practices for responsive web design?\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=FRONTEND_ENGINEER",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "FRONTEND_ENGINEER"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Engineering Roles",
+      "item": [
+        {
+          "name": "DEVOPS_ENGINEER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('DEVOPS_ENGINEER');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"How do you set up CI/CD pipeline with Docker and Kubernetes?\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=DEVOPS_ENGINEER",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "DEVOPS_ENGINEER"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DATA_ENGINEER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('DATA_ENGINEER');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Design an ETL pipeline for large-scale data processing\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=DATA_ENGINEER",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "DATA_ENGINEER"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ML_ENGINEER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('ML_ENGINEER');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Explain the difference between supervised and unsupervised learning\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=ML_ENGINEER",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "ML_ENGINEER"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DBA",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('DBA');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"What are the best practices for database backup and recovery?\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=DBA",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "DBA"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Quality & Security Roles",
+      "item": [
+        {
+          "name": "QA_ENGINEER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('QA_ENGINEER');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"How do you create comprehensive test cases for API endpoints?\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=QA_ENGINEER",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "QA_ENGINEER"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "SECURITY_AUDITOR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('SECURITY_AUDITOR');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"What are common web application security vulnerabilities and how to prevent them?\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=SECURITY_AUDITOR",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "SECURITY_AUDITOR"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "CODE_REVIEWER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('CODE_REVIEWER');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Review this code for best practices and potential issues\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=CODE_REVIEWER",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "CODE_REVIEWER"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Product & Design Roles",
+      "item": [
+        {
+          "name": "PRODUCT_MANAGER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('PRODUCT_MANAGER');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"How do you prioritize features for the next product release?\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=PRODUCT_MANAGER",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "PRODUCT_MANAGER"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DESIGNER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('DESIGNER');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Design principles for creating accessible user interfaces\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=DESIGNER",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "DESIGNER"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "UI_UX_SPECIALIST",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('UI_UX_SPECIALIST');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"User experience best practices for mobile applications\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=UI_UX_SPECIALIST",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "UI_UX_SPECIALIST"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. Business & Analytics Roles",
+      "item": [
+        {
+          "name": "BI_ANALYST",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('BI_ANALYST');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"How to create meaningful business intelligence dashboards?\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=BI_ANALYST",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "BI_ANALYST"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TECHNICAL_WRITER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('TECHNICAL_WRITER');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Write clear and concise API documentation\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=TECHNICAL_WRITER",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "TECHNICAL_WRITER"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06. Leadership & Specialized Roles",
+      "item": [
+        {
+          "name": "CHIEF_ENGINEER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('CHIEF_ENGINEER');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Strategic technology decisions for enterprise systems\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=CHIEF_ENGINEER",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "CHIEF_ENGINEER"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "WORKFLOW_EXPERT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('WORKFLOW_EXPERT');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Design automation workflows for business processes\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=WORKFLOW_EXPERT",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "WORKFLOW_EXPERT"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GOVERNANCE_OFFICER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('GOVERNANCE_OFFICER');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Compliance and governance requirements for software systems\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=GOVERNANCE_OFFICER",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "GOVERNANCE_OFFICER"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HEALING_AGENT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('HEALING_AGENT');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Help with debugging and troubleshooting issues\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=HEALING_AGENT",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "HEALING_AGENT"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "MEMECOIN_WEB_DEVELOPER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('MEMECOIN_WEB_DEVELOPER');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Build a memecoin landing page with Web3 integration\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=MEMECOIN_WEB_DEVELOPER",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "MEMECOIN_WEB_DEVELOPER"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PROMPT_ENGINEER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('PROMPT_ENGINEER');",
+                  "});",
+                  "",
+                  "pm.test('Produces well-structured output', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.output).to.include('markdown');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Upgrade this raw prompt: write code to process JSON files\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=PROMPT_ENGINEER",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "PROMPT_ENGINEER"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DEFAULT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Correct role used', function() {",
+                  "  var jsonData = pm.response.json();",
+                  "  pm.expect(jsonData.role).to.equal('DEFAULT');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"What is artificial intelligence?\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/run?role=DEFAULT",
+              "host": ["{{base_url}}"],
+              "path": ["run"],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "DEFAULT"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3333",
+      "type": "string"
+    }
+  ]
+}

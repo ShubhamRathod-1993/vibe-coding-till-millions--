@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #3f308a;
+    --secondary: #00bcd4;
+    --accent: #f38020;
+    --success: #4caf50;
+    --warning: #ff9800;
+    --danger: #f44336;
+    --background: #ffffff;
+    --background-dark: #0a0a0a;
+    --text: #1a1a1a;
+    --text-dark: #f5f5f5;
+  }
+
+  .dark {
+    --background: #0a0a0a;
+    --text: #f5f5f5;
+  }
+}
+
+body {
+  @apply bg-background text-text transition-colors duration-300;
+}
+
+.dark body {
+  @apply bg-background-dark text-text-dark;
+}

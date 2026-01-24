@@ -1,0 +1,136 @@
+{
+  "updatedAt": "2026-01-23T22:04:54.741Z",
+  "createdAt": "2026-01-23T22:04:54.741Z",
+  "id": "HOcKtiLeVPl5cBz5",
+  "name": "My workflow 2",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "0fb789cd-63fb-449c-8748-719f4f69c31d",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "coinName",
+              "value": "DoggoCoin"
+            },
+            {
+              "name": "symbol",
+              "value": "DOGGO"
+            },
+            {
+              "name": "description",
+              "value": "DoggoCoin is the next generation meme coin with a mission to create a fun and engaging crypto community. Built on the latest blockchain technology, DoggoCoin offers fast transactions, low fees, and a vibrant ecosystem of NFTs, staking rewards, and community-driven governance."
+            },
+            {
+              "name": "totalSupply",
+              "value": "1,000,000,000"
+            },
+            {
+              "name": "blockchain",
+              "value": "Ethereum"
+            },
+            {
+              "name": "features",
+              "value": "NFT Marketplace, Staking Rewards, Community Governance, Low Transaction Fees, Fast Transactions"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "72bbd7ae-8106-4bb6-a3f7-9135a933907c",
+      "name": "MemeCoin Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-memecoin-web:24000/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": {
+          "prompt": "Build a complete meme coin website for '{{ $json.coinName }}' ({{ $json.symbol }}). Description: {{ $json.description }}. Total supply: {{ $json.totalSupply }}. Blockchain: {{ $json.blockchain }}. Features: {{ $json.features }}. Create an attractive, high-converting website with hero section, tokenomics, roadmap, NFT showcase, and community hub. Focus on investor appeal and mobile responsiveness. Store all files in /data/output/{{ $json.symbol }}-website."
+        },
+        "options": {}
+      },
+      "id": "5f6611ef-b23b-4766-97ec-4e0018b283ce",
+      "name": "Build MemeCoin Website",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        400,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "MemeCoin Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MemeCoin Config": {
+      "main": [
+        [
+          {
+            "node": "Build MemeCoin Website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "465a610c-7c4d-469b-8636-98f34de00584",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-01-23T22:04:54.741Z",
+      "createdAt": "2026-01-23T22:04:54.741Z",
+      "role": "workflow:owner",
+      "workflowId": "HOcKtiLeVPl5cBz5",
+      "projectId": "VH5ydxUI4LTMukY7",
+      "project": {
+        "updatedAt": "2026-01-23T20:57:35.668Z",
+        "createdAt": "2026-01-23T20:49:49.449Z",
+        "id": "VH5ydxUI4LTMukY7",
+        "name": "shubham rathod <shubhamrathodsidehusle1@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null
+      }
+    }
+  ]
+}

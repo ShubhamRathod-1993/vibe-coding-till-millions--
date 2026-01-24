@@ -1,0 +1,214 @@
+# version: "3.9"
+
+services:
+  postgresdb:
+    image: postgres:15
+    container_name: postgresdb
+    platform: linux/arm64
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: n8nuser
+      POSTGRES_PASSWORD: n8npassword
+      POSTGRES_DB: n8n
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./docker-data/postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U n8nuser -d n8n"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n
+    ports:
+      - "${N8N_PORT}:5678"
+    environment:
+      - N8N_HOST=${N8N_HOST}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=${N8N_PROTOCOL}
+      - NODE_ENV=production
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      # Enable the MCP feature flag for AI agent mode
+      - N8N_FEATURE_FLAG_MCP=true
+      - N8N_AI_OPENAI_BASE_URL=${OPENROUTER_BASE_URL}
+      - N8N_AI_OPENAI_API_KEY=${OPENROUTER_API_KEY}
+      - N8N_USER_FOLDER=/home/node
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=false
+      - N8N_LOG_LEVEL=info
+      - N8N_LOG_OUTPUT=file,console
+      - N8N_LOG_FILE_LOCATION=/home/node/.n8n/logs/n8n.log
+      - N8N_EVENT_BUS_LOG_FILE=/home/node/.n8n/logs/n8nEventLog.log
+      - N8N_EVENT_BUS_LOG_OUTPUT=file
+      - N8N_CRASH_JOURNAL_FILE=/home/node/.n8n/logs/crash.journal
+      - DB_TYPE=postgresdb
+      - DB_POSTGRESDB_HOST=postgresdb
+      - DB_POSTGRESDB_PORT=5432
+      - DB_POSTGRESDB_DATABASE=n8n
+      - DB_POSTGRESDB_USER=n8nuser
+      - DB_POSTGRESDB_PASSWORD=n8npassword
+      - DB_TABLE_PREFIX=n8n_
+    volumes:
+      - ./n8n:/home/node/.n8n
+      - ./output:/data/output
+      - ./n8n/logs:/home/node/.n8n/logs
+    depends_on:
+      postgresdb:
+        condition: service_healthy
+      localstack:
+        condition: service_started
+      mcp-crush:
+        condition: service_started
+
+  n8n-mcp:
+    image: ghcr.io/czlonkowski/n8n-mcp:latest
+    container_name: n8n-mcp
+    restart: always
+    # This service runs the MCP bridge
+    environment:
+      - MCP_MODE=http 
+      - USE_FIXED_HTTP=true
+      - AUTH_TOKEN=${MCP_ACCESS_TOKEN}
+      # This points to the first service within the internal Docker network
+      - N8N_API_URL=http://n8n:5678/api/v1
+      - N8N_API_KEY=${N8N_API_KEY}
+      - DB_TYPE=postgresdb
+      - DB_POSTGRESDB_HOST=postgresdb
+      - DB_POSTGRESDB_PORT=5432
+      - DB_POSTGRESDB_DATABASE=n8n
+      - DB_POSTGRESDB_USER=n8nuser
+      - DB_POSTGRESDB_PASSWORD=n8npassword
+      - DB_TABLE_PREFIX=n8n_
+    volumes:
+      - ./n8n:/app/data
+
+  autosync:
+    image: alpine:latest
+    container_name: autosync
+    depends_on:
+      - n8n
+    restart: unless-stopped
+    volumes:
+      - ./n8n/exports:/exports
+      - ./n8n/imports:/imports
+      - ./n8n/logs:/logs
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: >
+      sh -c "
+      apk add --no-cache docker-cli jq &&
+      mkdir -p /exports/workflows /exports/credentials /exports/settings /logs &&
+      while true; do
+        echo '⏳ Sync cycle started at '$$(date) >> /logs/autosync.log
+
+        # -----------------------------
+        # Import workflows (by file)
+        # -----------------------------
+        for f in /imports/*.json; do
+          [ -f \"$$f\" ] || continue
+          echo '📥 Importing workflow: '$$f >> /logs/autosync.log
+          docker exec n8n n8n import:workflow --input=\"$$f\" --overwrite \
+            >> /logs/autosync.log 2>&1 || true
+        done
+
+        # -----------------------------
+        # Export workflows (NAME-BASED)
+        # -----------------------------
+        docker exec n8n n8n export:workflow --all --pretty 2>/dev/null | \
+        jq -c '.[]' | while read -r wf; do
+          name=$$(echo \"$$wf\" | jq -r '.name' | tr ' /' '__' | tr -cd '[:alnum:]_-')
+          echo \"$$wf\" | jq '.' > /exports/workflows/$$name.json
+        done
+
+        # -----------------------------
+        # Export credentials (NAME-BASED)
+        # -----------------------------
+        docker exec n8n n8n export:credentials --all --pretty 2>/dev/null | \
+        jq -c '.[]' | while read -r cred; do
+          name=$$(echo \"$$cred\" | jq -r '.name' | tr ' /' '__' | tr -cd '[:alnum:]_-')
+          echo \"$$cred\" | jq '.' > /exports/credentials/$$name.json
+        done
+
+        # -----------------------------
+        # Export settings
+        # -----------------------------
+        docker exec n8n sh -c 'cp -r /home/node/.n8n/config /exports/settings 2>/dev/null || true'
+
+        echo '✅ Sync cycle completed at '$$(date) >> /logs/autosync.log
+        sleep 300
+      done
+      "
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: ngrok
+    depends_on:
+      - n8n
+    command: http --pooling-enabled --log=stdout n8n:5678
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
+
+  mongodb:
+    image: mongo:7.0
+    platform: linux/arm64
+    restart: unless-stopped
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+      MONGO_INITDB_DATABASE: agent_intelligence
+    volumes:
+      - ./docker-data/mongodb-data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --username ${MONGO_USER} --password ${MONGO_PASSWORD} --authenticationDatabase admin --eval 'db.adminCommand(\"ping\")'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  localstack:
+    image: localstack/localstack:latest
+    container_name: aws-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3,dynamodb,sqs,lambda,apigateway,iam,sts,ec2,emr
+      - DEBUG=1
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION}
+    volumes:
+      - ./docker-data/localstack-data:/var/lib/localstack
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  mcp-crush:
+    build: 
+      context: ./mcp/mcp-crush
+    container_name: mcp-crush
+    volumes:
+      - ./mcp/mcp-crush:/app
+      - ./mcp/mcp-crush/prompts:/app/prompts
+      - ./output:/data/output
+      - ./n8n/logs:/app/.crush/logs
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - OPENROUTER_BASE_URL=${OPENROUTER_BASE_URL}
+      - OPENROUTER_MODEL=${OPENROUTER_MODEL}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION}
+      - LOCALSTACK_ENDPOINT=${LOCALSTACK_ENDPOINT}
+      - MONGO_URI=mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongodb:27017/agent_intelligence?authSource=admin
+    ports:
+      - "${MCP_CRUSH_PORT}:3333"
+    working_dir: /app
+    depends_on:
+      localstack:
+        condition: service_started
+      mongodb:
+        condition: service_healthy
+
+volumes:
+  localstack-data:
+  mongodb-data:
+  n8n-data:
